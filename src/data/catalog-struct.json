@@ -1,0 +1,1825 @@
+[
+  {
+    "id": "struct-29220200000001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "基本臂焊接",
+    "partNo": "29220200000001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "12250±7"
+      },
+      {
+        "seq": 2,
+        "project": "平面度",
+        "requirement": "1.5/1000 3/全长"
+      },
+      {
+        "seq": 3,
+        "project": "高度（C-C）",
+        "requirement": "1030±1"
+      },
+      {
+        "seq": 4,
+        "project": "高度",
+        "requirement": "1043±2"
+      },
+      {
+        "seq": 5,
+        "project": "宽度",
+        "requirement": "1990±3"
+      },
+      {
+        "seq": 6,
+        "project": "宽度（VII放大）",
+        "requirement": "1250±3"
+      },
+      {
+        "seq": 7,
+        "project": "宽度（VII放大）",
+        "requirement": "1266±3"
+      },
+      {
+        "seq": 8,
+        "project": "宽度（B-B）",
+        "requirement": "1980±3"
+      },
+      {
+        "seq": 9,
+        "project": "高度（C-C）",
+        "requirement": "900±1"
+      },
+      {
+        "seq": 10,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29220400000001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "起竖臂焊接",
+    "partNo": "29220400000001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "8355±6"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "1474±3"
+      },
+      {
+        "seq": 3,
+        "project": "长度",
+        "requirement": "1185±3"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "1186±3"
+      },
+      {
+        "seq": 5,
+        "project": "长度",
+        "requirement": "1185±3"
+      },
+      {
+        "seq": 6,
+        "project": "长度",
+        "requirement": "1185±3"
+      },
+      {
+        "seq": 7,
+        "project": "长度",
+        "requirement": "1006±2"
+      },
+      {
+        "seq": 8,
+        "project": "高度",
+        "requirement": "1585±3"
+      },
+      {
+        "seq": 9,
+        "project": "宽度",
+        "requirement": "1040±1"
+      },
+      {
+        "seq": 10,
+        "project": "宽度",
+        "requirement": "504±1"
+      },
+      {
+        "seq": 11,
+        "project": "宽度",
+        "requirement": "1676±1"
+      },
+      {
+        "seq": 12,
+        "project": "宽度",
+        "requirement": "1924±1"
+      },
+      {
+        "seq": 13,
+        "project": "宽度",
+        "requirement": "1040±1"
+      },
+      {
+        "seq": 14,
+        "project": "宽度",
+        "requirement": "1440±1"
+      },
+      {
+        "seq": 15,
+        "project": "宽度",
+        "requirement": "1984±1"
+      },
+      {
+        "seq": 16,
+        "project": "宽度",
+        "requirement": "1994±3"
+      },
+      {
+        "seq": 17,
+        "project": "宽度（G-G）",
+        "requirement": "1974±1"
+      },
+      {
+        "seq": 18,
+        "project": "宽度（G-G）",
+        "requirement": "1030±0.5"
+      },
+      {
+        "seq": 19,
+        "project": "宽度（H-H）",
+        "requirement": "250±1"
+      },
+      {
+        "seq": 20,
+        "project": "宽度（H-H）",
+        "requirement": "504(±2）"
+      },
+      {
+        "seq": 21,
+        "project": "宽度（H-H）",
+        "requirement": "1828±3"
+      },
+      {
+        "seq": 22,
+        "project": "宽度（H-H）",
+        "requirement": "1838±3"
+      },
+      {
+        "seq": 23,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29221600200001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "转台焊接",
+    "partNo": "29221600200001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "内径",
+        "requirement": "Φ1900±3"
+      },
+      {
+        "seq": 2,
+        "project": "宽度",
+        "requirement": "3032±4"
+      },
+      {
+        "seq": 3,
+        "project": "宽度",
+        "requirement": "1640±3"
+      },
+      {
+        "seq": 4,
+        "project": "宽度",
+        "requirement": "1480±3"
+      },
+      {
+        "seq": 5,
+        "project": "宽度",
+        "requirement": "1800±3"
+      },
+      {
+        "seq": 6,
+        "project": "宽度",
+        "requirement": "1820±3"
+      },
+      {
+        "seq": 7,
+        "project": "宽度",
+        "requirement": "1000±2"
+      },
+      {
+        "seq": 8,
+        "project": "宽度",
+        "requirement": "1760±3"
+      },
+      {
+        "seq": 9,
+        "project": "宽度",
+        "requirement": "1520±3"
+      },
+      {
+        "seq": 10,
+        "project": "高度",
+        "requirement": "1190±3"
+      },
+      {
+        "seq": 11,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29223100200001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "左前活动支腿一",
+    "partNo": "29223100200001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "2430±4"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "1526±3"
+      },
+      {
+        "seq": 3,
+        "project": "长度",
+        "requirement": "624±2"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "489±2"
+      },
+      {
+        "seq": 5,
+        "project": "长度",
+        "requirement": "335±2"
+      },
+      {
+        "seq": 6,
+        "project": "长度",
+        "requirement": "288±2"
+      },
+      {
+        "seq": 7,
+        "project": "高度",
+        "requirement": "960±2"
+      },
+      {
+        "seq": 8,
+        "project": "高度",
+        "requirement": "859±2"
+      },
+      {
+        "seq": 9,
+        "project": "高度",
+        "requirement": "648±2"
+      },
+      {
+        "seq": 10,
+        "project": "高度",
+        "requirement": "672±2"
+      },
+      {
+        "seq": 11,
+        "project": "高度",
+        "requirement": "90±1"
+      },
+      {
+        "seq": 12,
+        "project": "高度",
+        "requirement": "636±0.5"
+      },
+      {
+        "seq": 13,
+        "project": "开档",
+        "requirement": "418+0.5 +0.2"
+      },
+      {
+        "seq": 14,
+        "project": "高度",
+        "requirement": "749±2"
+      },
+      {
+        "seq": 15,
+        "project": "宽度",
+        "requirement": "376±1"
+      },
+      {
+        "seq": 16,
+        "project": "宽度",
+        "requirement": "348（0/-1）"
+      },
+      {
+        "seq": 17,
+        "project": "宽度",
+        "requirement": "340±1"
+      },
+      {
+        "seq": 18,
+        "project": "开档",
+        "requirement": "292（0/-1）"
+      },
+      {
+        "seq": 19,
+        "project": "开档",
+        "requirement": "36±1"
+      },
+      {
+        "seq": 20,
+        "project": "中心距",
+        "requirement": "220±1"
+      },
+      {
+        "seq": 21,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29223100400001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "左前活动支腿二",
+    "partNo": "29223100400001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "1887±3"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "95±1"
+      },
+      {
+        "seq": 3,
+        "project": "长度",
+        "requirement": "624±2"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "826±2"
+      },
+      {
+        "seq": 5,
+        "project": "长度",
+        "requirement": "1010±3"
+      },
+      {
+        "seq": 6,
+        "project": "长度",
+        "requirement": "1055±3"
+      },
+      {
+        "seq": 7,
+        "project": "高度",
+        "requirement": "268±1"
+      },
+      {
+        "seq": 8,
+        "project": "高度",
+        "requirement": "55±1"
+      },
+      {
+        "seq": 9,
+        "project": "高度",
+        "requirement": "95±1"
+      },
+      {
+        "seq": 10,
+        "project": "宽度",
+        "requirement": "280（0/-1）"
+      },
+      {
+        "seq": 11,
+        "project": "宽度",
+        "requirement": "288（+1/0）"
+      },
+      {
+        "seq": 12,
+        "project": "宽度",
+        "requirement": "340±1"
+      },
+      {
+        "seq": 13,
+        "project": "开档",
+        "requirement": "154（0/-1）"
+      },
+      {
+        "seq": 14,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29223100600001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "右前活动支腿一",
+    "partNo": "29223100600001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "2430±4"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "1526±3"
+      },
+      {
+        "seq": 3,
+        "project": "长度",
+        "requirement": "624±2"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "489±2"
+      },
+      {
+        "seq": 5,
+        "project": "长度",
+        "requirement": "335±2"
+      },
+      {
+        "seq": 6,
+        "project": "长度",
+        "requirement": "288±2"
+      },
+      {
+        "seq": 7,
+        "project": "高度",
+        "requirement": "960±2"
+      },
+      {
+        "seq": 8,
+        "project": "高度",
+        "requirement": "859±2"
+      },
+      {
+        "seq": 9,
+        "project": "高度",
+        "requirement": "648±2"
+      },
+      {
+        "seq": 10,
+        "project": "高度",
+        "requirement": "672±2"
+      },
+      {
+        "seq": 11,
+        "project": "高度",
+        "requirement": "90±1"
+      },
+      {
+        "seq": 12,
+        "project": "高度",
+        "requirement": "636±0.5"
+      },
+      {
+        "seq": 13,
+        "project": "开档",
+        "requirement": "418+0.5 +0.2"
+      },
+      {
+        "seq": 14,
+        "project": "高度",
+        "requirement": "749±2"
+      },
+      {
+        "seq": 15,
+        "project": "宽度",
+        "requirement": "376±1"
+      },
+      {
+        "seq": 16,
+        "project": "宽度",
+        "requirement": "348（0/-1）"
+      },
+      {
+        "seq": 17,
+        "project": "宽度",
+        "requirement": "340±1"
+      },
+      {
+        "seq": 18,
+        "project": "开档",
+        "requirement": "292（0/-1）"
+      },
+      {
+        "seq": 19,
+        "project": "开档",
+        "requirement": "36±1"
+      },
+      {
+        "seq": 20,
+        "project": "中心距",
+        "requirement": "220±1"
+      },
+      {
+        "seq": 21,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29223100800001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "右前活动支腿二",
+    "partNo": "29223100800001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "1887±3"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "95±1"
+      },
+      {
+        "seq": 3,
+        "project": "长度",
+        "requirement": "624±2"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "826±2"
+      },
+      {
+        "seq": 5,
+        "project": "长度",
+        "requirement": "1010±3"
+      },
+      {
+        "seq": 6,
+        "project": "长度",
+        "requirement": "1055±3"
+      },
+      {
+        "seq": 7,
+        "project": "高度",
+        "requirement": "268±1"
+      },
+      {
+        "seq": 8,
+        "project": "高度",
+        "requirement": "55±1"
+      },
+      {
+        "seq": 9,
+        "project": "高度",
+        "requirement": "95±1"
+      },
+      {
+        "seq": 10,
+        "project": "宽度",
+        "requirement": "280（0/-1）"
+      },
+      {
+        "seq": 11,
+        "project": "宽度",
+        "requirement": "288（+1/0）"
+      },
+      {
+        "seq": 12,
+        "project": "宽度",
+        "requirement": "340±1"
+      },
+      {
+        "seq": 13,
+        "project": "开档",
+        "requirement": "154（0/-1）"
+      },
+      {
+        "seq": 14,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29223101000001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "左后活动支腿一",
+    "partNo": "29223101000001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "2430±4"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "1526±3"
+      },
+      {
+        "seq": 3,
+        "project": "长度",
+        "requirement": "624±2"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "489±2"
+      },
+      {
+        "seq": 5,
+        "project": "长度",
+        "requirement": "335±2"
+      },
+      {
+        "seq": 6,
+        "project": "长度",
+        "requirement": "288±2"
+      },
+      {
+        "seq": 7,
+        "project": "高度",
+        "requirement": "960±2"
+      },
+      {
+        "seq": 8,
+        "project": "高度",
+        "requirement": "899±2"
+      },
+      {
+        "seq": 9,
+        "project": "高度",
+        "requirement": "648±2"
+      },
+      {
+        "seq": 10,
+        "project": "高度",
+        "requirement": "672±2"
+      },
+      {
+        "seq": 11,
+        "project": "高度",
+        "requirement": "100±1"
+      },
+      {
+        "seq": 12,
+        "project": "高度",
+        "requirement": "636±0.5"
+      },
+      {
+        "seq": 13,
+        "project": "开档",
+        "requirement": "418（+0.5/+0.2）"
+      },
+      {
+        "seq": 14,
+        "project": "高度",
+        "requirement": "749±2"
+      },
+      {
+        "seq": 15,
+        "project": "宽度",
+        "requirement": "376±1"
+      },
+      {
+        "seq": 16,
+        "project": "宽度",
+        "requirement": "348（0/-1）"
+      },
+      {
+        "seq": 17,
+        "project": "宽度",
+        "requirement": "340±1"
+      },
+      {
+        "seq": 18,
+        "project": "开档",
+        "requirement": "292（0/-1）"
+      },
+      {
+        "seq": 19,
+        "project": "开档",
+        "requirement": "36±1"
+      },
+      {
+        "seq": 20,
+        "project": "中心距",
+        "requirement": "220±1"
+      },
+      {
+        "seq": 21,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29223101200001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "左后活动支腿二",
+    "partNo": "29223101200001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "1779±3"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "1912±3"
+      },
+      {
+        "seq": 3,
+        "project": "长度",
+        "requirement": "95±1"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "624±2"
+      },
+      {
+        "seq": 5,
+        "project": "长度",
+        "requirement": "1055±3"
+      },
+      {
+        "seq": 6,
+        "project": "长度",
+        "requirement": "826±2"
+      },
+      {
+        "seq": 7,
+        "project": "长度",
+        "requirement": "1010±3"
+      },
+      {
+        "seq": 8,
+        "project": "高度",
+        "requirement": "95±1"
+      },
+      {
+        "seq": 9,
+        "project": "宽度",
+        "requirement": "280（0/-1）"
+      },
+      {
+        "seq": 10,
+        "project": "宽度",
+        "requirement": "292±1"
+      },
+      {
+        "seq": 11,
+        "project": "宽度",
+        "requirement": "288（+1/0）"
+      },
+      {
+        "seq": 12,
+        "project": "宽度",
+        "requirement": "192±1"
+      },
+      {
+        "seq": 13,
+        "project": "宽度",
+        "requirement": "340±1"
+      },
+      {
+        "seq": 14,
+        "project": "宽度",
+        "requirement": "154（0/-1）"
+      },
+      {
+        "seq": 15,
+        "project": "高度",
+        "requirement": "268±1"
+      },
+      {
+        "seq": 16,
+        "project": "高度",
+        "requirement": "55±1"
+      },
+      {
+        "seq": 17,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29223101400001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "右后活动支腿一",
+    "partNo": "29223101400001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "2430±4"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "1526±3"
+      },
+      {
+        "seq": 3,
+        "project": "长度",
+        "requirement": "624±2"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "489±2"
+      },
+      {
+        "seq": 5,
+        "project": "长度",
+        "requirement": "335±2"
+      },
+      {
+        "seq": 6,
+        "project": "长度",
+        "requirement": "288±2"
+      },
+      {
+        "seq": 7,
+        "project": "高度",
+        "requirement": "960±2"
+      },
+      {
+        "seq": 8,
+        "project": "高度",
+        "requirement": "899±2"
+      },
+      {
+        "seq": 9,
+        "project": "高度",
+        "requirement": "648±2"
+      },
+      {
+        "seq": 10,
+        "project": "高度",
+        "requirement": "672±2"
+      },
+      {
+        "seq": 11,
+        "project": "高度",
+        "requirement": "100±1"
+      },
+      {
+        "seq": 12,
+        "project": "高度",
+        "requirement": "636±0.5"
+      },
+      {
+        "seq": 13,
+        "project": "开档",
+        "requirement": "418+0.5 +0.2"
+      },
+      {
+        "seq": 14,
+        "project": "高度",
+        "requirement": "749±2"
+      },
+      {
+        "seq": 15,
+        "project": "宽度",
+        "requirement": "376±1"
+      },
+      {
+        "seq": 16,
+        "project": "宽度",
+        "requirement": "348（0/-1）"
+      },
+      {
+        "seq": 17,
+        "project": "宽度",
+        "requirement": "340±1"
+      },
+      {
+        "seq": 18,
+        "project": "开档",
+        "requirement": "292（0/-1）"
+      },
+      {
+        "seq": 19,
+        "project": "开档",
+        "requirement": "36±1"
+      },
+      {
+        "seq": 20,
+        "project": "中心距",
+        "requirement": "220±1"
+      },
+      {
+        "seq": 21,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29223101600001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "右后活动支腿二",
+    "partNo": "29223101600001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "1779±3"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "1912±3"
+      },
+      {
+        "seq": 3,
+        "project": "长度",
+        "requirement": "95±1"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "624±2"
+      },
+      {
+        "seq": 5,
+        "project": "长度",
+        "requirement": "1055±3"
+      },
+      {
+        "seq": 6,
+        "project": "长度",
+        "requirement": "826±2"
+      },
+      {
+        "seq": 7,
+        "project": "长度",
+        "requirement": "1010±3"
+      },
+      {
+        "seq": 8,
+        "project": "高度",
+        "requirement": "95±1"
+      },
+      {
+        "seq": 9,
+        "project": "宽度",
+        "requirement": "280（0/-1）"
+      },
+      {
+        "seq": 10,
+        "project": "宽度",
+        "requirement": "292±1"
+      },
+      {
+        "seq": 11,
+        "project": "宽度",
+        "requirement": "288（+1/0）"
+      },
+      {
+        "seq": 12,
+        "project": "宽度",
+        "requirement": "192±1"
+      },
+      {
+        "seq": 13,
+        "project": "宽度",
+        "requirement": "340±1"
+      },
+      {
+        "seq": 14,
+        "project": "宽度",
+        "requirement": "154（0/-1）"
+      },
+      {
+        "seq": 15,
+        "project": "高度",
+        "requirement": "268±1"
+      },
+      {
+        "seq": 16,
+        "project": "高度",
+        "requirement": "55±1"
+      },
+      {
+        "seq": 17,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29224200200001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "车架焊接",
+    "partNo": "29224200200001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "13408±5"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "4785±5"
+      },
+      {
+        "seq": 3,
+        "project": "长度",
+        "requirement": "2752±4"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "9957±3"
+      },
+      {
+        "seq": 5,
+        "project": "长度",
+        "requirement": "1550±3"
+      },
+      {
+        "seq": 6,
+        "project": "长度",
+        "requirement": "2850±4"
+      },
+      {
+        "seq": 7,
+        "project": "长度",
+        "requirement": "2000±3"
+      },
+      {
+        "seq": 8,
+        "project": "长度",
+        "requirement": "1450±3"
+      },
+      {
+        "seq": 9,
+        "project": "长度",
+        "requirement": "2150±4"
+      },
+      {
+        "seq": 10,
+        "project": "长度",
+        "requirement": "645±2"
+      },
+      {
+        "seq": 11,
+        "project": "长度",
+        "requirement": "7993±5"
+      },
+      {
+        "seq": 12,
+        "project": "高度",
+        "requirement": "785±2"
+      },
+      {
+        "seq": 13,
+        "project": "高度",
+        "requirement": "660±2"
+      },
+      {
+        "seq": 14,
+        "project": "高度",
+        "requirement": "825±2"
+      },
+      {
+        "seq": 15,
+        "project": "高度",
+        "requirement": "300±1"
+      },
+      {
+        "seq": 16,
+        "project": "高度",
+        "requirement": "645±2"
+      },
+      {
+        "seq": 17,
+        "project": "宽度",
+        "requirement": "1700±3"
+      },
+      {
+        "seq": 18,
+        "project": "宽度",
+        "requirement": "1180±3"
+      },
+      {
+        "seq": 19,
+        "project": "宽度",
+        "requirement": "1290±3"
+      },
+      {
+        "seq": 20,
+        "project": "宽度",
+        "requirement": "1290±3"
+      },
+      {
+        "seq": 21,
+        "project": "宽度",
+        "requirement": "2980±4"
+      },
+      {
+        "seq": 22,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29224200210001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "车架前段焊接",
+    "partNo": "29224200210001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "5172±5"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "2752±4"
+      },
+      {
+        "seq": 3,
+        "project": "长度",
+        "requirement": "1550±3"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "2850±4"
+      },
+      {
+        "seq": 5,
+        "project": "长度",
+        "requirement": "3011±4"
+      },
+      {
+        "seq": 6,
+        "project": "长度",
+        "requirement": "1488±3"
+      },
+      {
+        "seq": 7,
+        "project": "长度",
+        "requirement": "3514±4"
+      },
+      {
+        "seq": 8,
+        "project": "长度",
+        "requirement": "1956±3"
+      },
+      {
+        "seq": 9,
+        "project": "长度",
+        "requirement": "5134±5"
+      },
+      {
+        "seq": 10,
+        "project": "长度",
+        "requirement": "5789±5"
+      },
+      {
+        "seq": 11,
+        "project": "长度",
+        "requirement": "7645±5"
+      },
+      {
+        "seq": 12,
+        "project": "长度",
+        "requirement": "8379±6"
+      },
+      {
+        "seq": 13,
+        "project": "长度",
+        "requirement": "2695±1"
+      },
+      {
+        "seq": 14,
+        "project": "高度",
+        "requirement": "188±1"
+      },
+      {
+        "seq": 15,
+        "project": "高度",
+        "requirement": "404±2"
+      },
+      {
+        "seq": 16,
+        "project": "高度",
+        "requirement": "686±2"
+      },
+      {
+        "seq": 17,
+        "project": "高度",
+        "requirement": "785±2"
+      },
+      {
+        "seq": 18,
+        "project": "宽度",
+        "requirement": "1700±3"
+      },
+      {
+        "seq": 19,
+        "project": "宽度",
+        "requirement": "1180±3"
+      },
+      {
+        "seq": 20,
+        "project": "宽度",
+        "requirement": "820±2"
+      },
+      {
+        "seq": 21,
+        "project": "宽度",
+        "requirement": "980±2"
+      },
+      {
+        "seq": 22,
+        "project": "宽度",
+        "requirement": "900±2"
+      },
+      {
+        "seq": 23,
+        "project": "宽度",
+        "requirement": "209±1"
+      },
+      {
+        "seq": 24,
+        "project": "宽度",
+        "requirement": "1290±3"
+      },
+      {
+        "seq": 25,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29224200220001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "车架中段焊接",
+    "partNo": "29224200220001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "4062±5"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "2312±4"
+      },
+      {
+        "seq": 3,
+        "project": "长度",
+        "requirement": "805±2"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "645±2"
+      },
+      {
+        "seq": 5,
+        "project": "长度",
+        "requirement": "917±2"
+      },
+      {
+        "seq": 6,
+        "project": "长度",
+        "requirement": "606±2"
+      },
+      {
+        "seq": 7,
+        "project": "长度",
+        "requirement": "722±2"
+      },
+      {
+        "seq": 8,
+        "project": "长度",
+        "requirement": "690±2"
+      },
+      {
+        "seq": 9,
+        "project": "长度",
+        "requirement": "215±1"
+      },
+      {
+        "seq": 10,
+        "project": "长度",
+        "requirement": "295±1"
+      },
+      {
+        "seq": 11,
+        "project": "高度",
+        "requirement": "660±2"
+      },
+      {
+        "seq": 12,
+        "project": "高度",
+        "requirement": "645±2"
+      },
+      {
+        "seq": 13,
+        "project": "宽度",
+        "requirement": "1290±3"
+      },
+      {
+        "seq": 14,
+        "project": "宽度",
+        "requirement": "1270±3"
+      },
+      {
+        "seq": 15,
+        "project": "宽度",
+        "requirement": "300±1"
+      },
+      {
+        "seq": 16,
+        "project": "中心距",
+        "requirement": "270±1"
+      },
+      {
+        "seq": 17,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29224200230001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "车架后段焊接",
+    "partNo": "29224200230001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "2039±4"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "655±2"
+      },
+      {
+        "seq": 3,
+        "project": "宽度",
+        "requirement": "1290±3"
+      },
+      {
+        "seq": 4,
+        "project": "宽度",
+        "requirement": "890±2"
+      },
+      {
+        "seq": 5,
+        "project": "高度",
+        "requirement": "300±1"
+      },
+      {
+        "seq": 6,
+        "project": "高度",
+        "requirement": "645±2"
+      },
+      {
+        "seq": 7,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29228600200001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "调平转台",
+    "partNo": "29228600200001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度（主视图）",
+        "requirement": "980±2"
+      },
+      {
+        "seq": 2,
+        "project": "开档（主视图）",
+        "requirement": "440±2"
+      },
+      {
+        "seq": 3,
+        "project": "宽度（俯视图）",
+        "requirement": "940±2"
+      },
+      {
+        "seq": 4,
+        "project": "法兰外径（俯视图）",
+        "requirement": "Φ1110±3"
+      },
+      {
+        "seq": 5,
+        "project": "法兰内径（A-A）",
+        "requirement": "950±2"
+      },
+      {
+        "seq": 6,
+        "project": "法兰内径（A-A）",
+        "requirement": "1090±3"
+      },
+      {
+        "seq": 7,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29228600400001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "滑动机架",
+    "partNo": "29228600400001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "开档",
+        "requirement": "980±2"
+      },
+      {
+        "seq": 2,
+        "project": "开档",
+        "requirement": "430±2"
+      },
+      {
+        "seq": 3,
+        "project": "开档",
+        "requirement": "640±2"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "1272±3"
+      },
+      {
+        "seq": 5,
+        "project": "宽度",
+        "requirement": "615±2"
+      },
+      {
+        "seq": 6,
+        "project": "开档",
+        "requirement": "680±0.5"
+      },
+      {
+        "seq": 7,
+        "project": "开档",
+        "requirement": "740±0.5"
+      },
+      {
+        "seq": 8,
+        "project": "宽度",
+        "requirement": "920±2"
+      },
+      {
+        "seq": 9,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29228600600001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "横移机架",
+    "partNo": "29228600600001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度（主视图）",
+        "requirement": "2440±4"
+      },
+      {
+        "seq": 2,
+        "project": "长度（主视图）",
+        "requirement": "1700±3"
+      },
+      {
+        "seq": 3,
+        "project": "开档（俯视图）",
+        "requirement": "2×774±2"
+      },
+      {
+        "seq": 4,
+        "project": "高度（左视图）",
+        "requirement": "1206±2"
+      },
+      {
+        "seq": 5,
+        "project": "高度（左视图）",
+        "requirement": "561±2"
+      },
+      {
+        "seq": 6,
+        "project": "开档（左视图）",
+        "requirement": "170±0.5"
+      },
+      {
+        "seq": 7,
+        "project": "M10丝孔中心距（B向）",
+        "requirement": "915±2"
+      },
+      {
+        "seq": 8,
+        "project": "法兰外径（A-A）",
+        "requirement": "Φ950±2"
+      },
+      {
+        "seq": 9,
+        "project": "法兰外径（A-A）",
+        "requirement": "Φ810±2"
+      },
+      {
+        "seq": 10,
+        "project": "宽度（A-A）",
+        "requirement": "1205±3"
+      },
+      {
+        "seq": 11,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29228600800001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "吊梁本体",
+    "partNo": "29228600800001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "2480±1"
+      },
+      {
+        "seq": 2,
+        "project": "长度",
+        "requirement": "2240±1"
+      },
+      {
+        "seq": 3,
+        "project": "高度",
+        "requirement": "850±0.5"
+      },
+      {
+        "seq": 4,
+        "project": "中心距",
+        "requirement": "2×402±2"
+      },
+      {
+        "seq": 5,
+        "project": "中心距",
+        "requirement": "2×331±1"
+      },
+      {
+        "seq": 6,
+        "project": "宽度",
+        "requirement": "502±2"
+      },
+      {
+        "seq": 7,
+        "project": "开档（左视图）",
+        "requirement": "50±0.5"
+      },
+      {
+        "seq": 8,
+        "project": "宽度（左视图）",
+        "requirement": "550±2"
+      },
+      {
+        "seq": 9,
+        "project": "开档（E-E）",
+        "requirement": "2×701(+1/0)"
+      },
+      {
+        "seq": 10,
+        "project": "开档（E-E）",
+        "requirement": "2×386(+1.5/0"
+      },
+      {
+        "seq": 11,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29228601000001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "第一伸缩吊梁",
+    "partNo": "29228601000001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "长度",
+        "requirement": "2360±1"
+      },
+      {
+        "seq": 2,
+        "project": "高度",
+        "requirement": "617±0.5"
+      },
+      {
+        "seq": 3,
+        "project": "件7高度",
+        "requirement": "382.5±2"
+      },
+      {
+        "seq": 4,
+        "project": "长度",
+        "requirement": "2200±1"
+      },
+      {
+        "seq": 5,
+        "project": "宽度（左视图）",
+        "requirement": "356±1"
+      },
+      {
+        "seq": 6,
+        "project": "高度（左视图）",
+        "requirement": "754±2"
+      },
+      {
+        "seq": 7,
+        "project": "高度（A-A）",
+        "requirement": "687±2"
+      },
+      {
+        "seq": 8,
+        "project": "高度（A-A）",
+        "requirement": "642±2"
+      },
+      {
+        "seq": 9,
+        "project": "高度（A-A）",
+        "requirement": "622（+1.5/0）"
+      },
+      {
+        "seq": 10,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29228601200001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "第二伸缩吊梁",
+    "partNo": "29228601200001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "高度",
+        "requirement": "580±2"
+      },
+      {
+        "seq": 2,
+        "project": "高度",
+        "requirement": "570±2"
+      },
+      {
+        "seq": 3,
+        "project": "长度（俯视图）",
+        "requirement": "2310±4"
+      },
+      {
+        "seq": 4,
+        "project": "长度（俯视图）",
+        "requirement": "2293±4"
+      },
+      {
+        "seq": 5,
+        "project": "宽度",
+        "requirement": "330±1"
+      },
+      {
+        "seq": 6,
+        "project": "宽度（K向）",
+        "requirement": "1020±3"
+      },
+      {
+        "seq": 7,
+        "project": "开档（左视图）",
+        "requirement": "2×125±1"
+      },
+      {
+        "seq": 8,
+        "project": "开档（左视图）",
+        "requirement": "164±1"
+      },
+      {
+        "seq": 9,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  },
+  {
+    "id": "struct-29228601400001",
+    "type": "struct",
+    "formNo": "ZLHT/QR8.6-9",
+    "partName": "旋锁机架",
+    "partNo": "29228601400001",
+    "items": [
+      {
+        "seq": 1,
+        "project": "开档",
+        "requirement": "430±2"
+      },
+      {
+        "seq": 2,
+        "project": "开档",
+        "requirement": "180±1"
+      },
+      {
+        "seq": 3,
+        "project": "长度",
+        "requirement": "2490±4"
+      },
+      {
+        "seq": 4,
+        "project": "宽度",
+        "requirement": "310±1"
+      },
+      {
+        "seq": 5,
+        "project": "宽度（H-H）",
+        "requirement": "854±2"
+      },
+      {
+        "seq": 6,
+        "project": "宽度（H-H）",
+        "requirement": "2×220±1"
+      },
+      {
+        "seq": 7,
+        "project": "焊缝",
+        "requirement": "避免交叉焊缝，无气孔、夹渣、缩松等焊接缺陷"
+      }
+    ]
+  }
+]

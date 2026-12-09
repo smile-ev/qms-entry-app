@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mach-29224200220001",
+    "type": "mach",
+    "formNo": "ZLHT/QP-7.4.3-01",
+    "partName": "车架中段焊接",
+    "partNo": "29224200220001",
+    "items": [
+      { "seq": 1, "content": "螺孔(B-B)", "requirement": "78×M30均布", "roughness": "6.3" },
+      { "seq": 2, "content": "分度圆", "requirement": "Φ2395", "roughness": "" },
+      { "seq": 3, "content": "厚度", "requirement": "40(+5/0)", "roughness": "6.3" },
+      { "seq": 4, "content": "高度", "requirement": "660±1", "roughness": "6.3" },
+      { "seq": 5, "content": "内径(J-J)", "requirement": "Φ200(+0.072/0)", "roughness": "6.3" },
+      { "seq": 6, "content": "螺孔", "requirement": "8×M12 EQS", "roughness": "6.3" },
+      { "seq": 7, "content": "分度圆", "requirement": "Φ230", "roughness": "" },
+      { "seq": 8, "content": "止口内径", "requirement": "Φ280", "roughness": "" },
+      { "seq": 9, "content": "止口深度", "requirement": "2", "roughness": "" },
+      { "seq": 10, "content": "内径", "requirement": "4×Φ130(+0.063/0)", "roughness": "6.3" },
+      { "seq": 11, "content": "内径", "requirement": "4×Φ80(+0.054/0)", "roughness": "6.3" },
+      { "seq": 12, "content": "厚度", "requirement": "2×70", "roughness": "6.3" },
+      { "seq": 13, "content": "圆弧", "requirement": "4×R170(+0.05/0)", "roughness": "6.3" },
+      { "seq": 14, "content": "开档", "requirement": "2×(283±0.5)", "roughness": "6.3" },
+      { "seq": 15, "content": "厚度", "requirement": "2×80", "roughness": "6.3" },
+      { "seq": 16, "content": "开档", "requirement": "2×(273±0.5)", "roughness": "6.3" },
+      { "seq": 17, "content": "中心距", "requirement": "2640±1", "roughness": "" },
+      { "seq": 18, "content": "中心距", "requirement": "1775±1", "roughness": "" },
+      { "seq": 19, "content": "中心距", "requirement": "2600±1", "roughness": "" },
+      { "seq": 20, "content": "中心距", "requirement": "1600±1", "roughness": "" },
+      { "seq": 21, "content": "外观质量", "requirement": "去毛刺、倒角、铁屑", "roughness": "" }
+    ]
+  }
+]
