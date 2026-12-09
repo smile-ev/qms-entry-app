@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { BaseInfoCard } from "../../components/BaseInfoCard";
+import { DateField } from "../../components/DateField";
 import { InspectItemCard } from "../../components/InspectItemCard";
 import { ItemSheet } from "../../components/ItemSheet";
 import { JudgmentChips } from "../../components/JudgmentChips";
@@ -178,10 +179,9 @@ export function MobileStructDoc() {
               </div>
               <div className="field">
                 <label>检验日期</label>
-                <input
-                  type="date"
+                <DateField
                   value={doc.inspectDate}
-                  onChange={(e) => setDoc({ ...doc, inspectDate: e.target.value })}
+                  onChange={(inspectDate) => setDoc({ ...doc, inspectDate })}
                 />
               </div>
             </div>

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { BaseInfoCard } from "../../components/BaseInfoCard";
+import { DateField } from "../../components/DateField";
 import { InspectItemCard, colorJudgmentText } from "../../components/InspectItemCard";
 import { ItemSheet } from "../../components/ItemSheet";
 import { JudgmentChips } from "../../components/JudgmentChips";
@@ -175,10 +176,9 @@ export function MobileMachDoc() {
               </div>
               <div className="field">
                 <label>加工日期</label>
-                <input
-                  type="date"
+                <DateField
                   value={h.processDate}
-                  onChange={(e) => setDoc({ ...doc, header: { ...h, processDate: e.target.value } })}
+                  onChange={(processDate) => setDoc({ ...doc, header: { ...h, processDate } })}
                 />
               </div>
             </div>

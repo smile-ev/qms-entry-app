@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { BaseInfoCard } from "../../components/BaseInfoCard";
+import { DateField } from "../../components/DateField";
 import { InspectItemCard, colorJudgmentText } from "../../components/InspectItemCard";
 import { ItemSheet } from "../../components/ItemSheet";
 import { JudgmentChips } from "../../components/JudgmentChips";
@@ -404,10 +405,9 @@ export function MobileFlowDoc() {
               </div>
               <div className="field">
                 <label>生产日期</label>
-                <input
-                  type="date"
+                <DateField
                   value={h.prodDate}
-                  onChange={(e) => setDoc({ ...doc, header: { ...h, prodDate: e.target.value } })}
+                  onChange={(prodDate) => setDoc({ ...doc, header: { ...h, prodDate } })}
                 />
               </div>
             </div>
@@ -515,9 +515,6 @@ export function MobileFlowDoc() {
       <ItemSheet
         open={sheetIdx != null && !!sheetStep}
         title={sheetStep ? sheetStep.name : ""}
-        subtitle={sheetStep?.content}
-        contentLabel="工序内容"
-        emphasizeReq
         statusLabel="完成"
         stickyDone
         itemIndex={sheetIdx ?? undefined}
@@ -533,32 +530,38 @@ export function MobileFlowDoc() {
         }}
       >
         {sheetStep && sheetIdx != null ? (
-          <div className="stack form-stack qc-compact">
-            <div className="self-ref">
-              <div className="self-ref-summary">
-                <span className="self-ref-text">
-                  {colorJudgmentText(
-                    `自检 ${[sheetStep.selfUser, sheetStep.selfConclusion, sheetStep.selfTime].filter(Boolean).join(" · ") || "--"}`,
-                  )}
-                </span>
+          <div className="sheet-groups">
+            <section className="sheet-group">
+              <div className="sheet-group-title">工序内容</div>
+              <div className="sheet-group-body is-process">{sheetStep.content || "—"}</div>
+            </section>
+            <section className="sheet-group sheet-group-line">
+              <div className="sheet-group-title">自检</div>
+              <div className="sheet-group-body">
+                {colorJudgmentText(
+                  [sheetStep.selfUser, sheetStep.selfConclusion, sheetStep.selfTime].filter(Boolean).join(" · ") || "—",
+                )}
               </div>
-            </div>
-            <JudgmentChips
-              value={sheetStep.qcConclusion}
-              onChange={(qcConclusion) => {
-                setStepQcConclusion(sheetIdx, qcConclusion);
-                setNoteOpen(qcConclusion === "不合格");
-              }}
-              optionLabels={{ ok: "专检合格", out: "专检不合格" }}
-            />
-            {sheetStep.qcConclusion === "不合格" ? (
-              <button type="button" className="problem-launch" onClick={() => setNoteOpen(true)}>
-                <span className="problem-launch-label">问题描述</span>
-                <span className="problem-launch-value">
-                  {sheetStepProblem?.note.trim() || "点击填写"}
-                </span>
-              </button>
-            ) : null}
+            </section>
+            <section className="sheet-group">
+              <div className="sheet-group-title">专检</div>
+              <JudgmentChips
+                value={sheetStep.qcConclusion}
+                onChange={(qcConclusion) => {
+                  setStepQcConclusion(sheetIdx, qcConclusion);
+                  setNoteOpen(qcConclusion === "不合格");
+                }}
+                optionLabels={{ ok: "专检合格", out: "专检不合格" }}
+              />
+              {sheetStep.qcConclusion === "不合格" ? (
+                <button type="button" className="problem-launch" onClick={() => setNoteOpen(true)}>
+                  <span className="problem-launch-label">问题描述</span>
+                  <span className="problem-launch-value">
+                    {sheetStepProblem?.note.trim() || "点击填写"}
+                  </span>
+                </button>
+              ) : null}
+            </section>
           </div>
         ) : null}
       </ItemSheet>
