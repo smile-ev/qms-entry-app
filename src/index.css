@@ -1,17 +1,17 @@
 :root {
-  /* 车间清单纸：冷静纸面 + 实心检验蓝（非 SaaS 渐变蓝） */
-  --bg: #f4f5f7;
+  /* 对齐参考：浅灰底 + 靛蓝主色，状态色单独保留 */
+  --bg: #f5f6f8;
   --surface: #ffffff;
-  --text: #1a1c1f;
-  --muted: #5c6570;
-  --line: #d8dce3;
-  --line-strong: #c0c6d0;
-  --brand: #0b57d0;
-  --brand-2: #0842a0;
-  --brand-soft: #e8f0fe;
+  --text: #1d2129;
+  --muted: #86909c;
+  --line: #e5e6eb;
+  --line-strong: #c9cdd4;
+  --brand: #5b5ce6;
+  --brand-2: #4546d4;
+  --brand-soft: #eeeeff;
   --brand-glow: color-mix(in srgb, var(--brand) 16%, transparent);
-  --accent: #0b57d0;
-  --accent-soft: #e8f0fe;
+  --accent: #5b5ce6;
+  --accent-soft: #eeeeff;
   --warn: #b86e00;
   --warn-soft: #fff3dd;
   --danger: #c62828;
@@ -25,7 +25,7 @@
   --radius-sm: 10px;
   --shadow: 0 1px 2px rgba(26, 28, 31, 0.04);
   --shadow-press: none;
-  --card-gap: 10px;
+  --card-gap: 6px;
   --touch: 48px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* 中文优先：Noto Sans SC；Inter 仅兜底拉丁 */
@@ -504,23 +504,23 @@ body:has(.mobile-shell.list-mode),
 
 .ref-kind {
   flex-shrink: 0;
-  font-size: 11px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.4;
-  padding: 2px 7px;
-  border-radius: 6px;
-  color: var(--brand);
-  background: var(--brand-soft);
+  line-height: 1.35;
+  color: #12b886;
 }
 
 .ref-kind.kind-结构 {
-  color: #0b6e99;
-  background: #e0f2fe;
+  background: transparent;
+  color: var(--brand);
 }
 
 .ref-kind.kind-机加 {
-  color: #4f46a8;
-  background: #eef0ff;
+  background: transparent;
+  color: #0f9d9a;
 }
 
 .ref-title {
@@ -2322,7 +2322,7 @@ button.dense-card.entry-card {
   border-top: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--card-gap);
 }
 
 .form-block .list-add-btn {
@@ -2741,7 +2741,7 @@ input.readonly,
 .inspect-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--card-gap);
   margin: 0;
 }
 
