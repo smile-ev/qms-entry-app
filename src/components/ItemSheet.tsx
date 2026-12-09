@@ -91,6 +91,10 @@ export function ItemSheet({
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.classList.remove("sheet-open");
+      // 问题弹窗叠在检查项弹窗上时，关掉上层不要把下层的锁一起清掉
+      if (document.querySelectorAll(".sheet-backdrop").length > 1) {
+        document.body.classList.add("sheet-open");
+      }
       const locked = scrollLockRef.current;
       if (locked) {
         document.body.style.cssText = locked.body;

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { BaseInfoCard } from "../../components/BaseInfoCard";
 import { InspectItemCard, colorJudgmentText } from "../../components/InspectItemCard";
@@ -16,6 +17,72 @@ import {
 } from "../../utils/defaults";
 import { nowLocalInput } from "../../utils/datetime";
 import { flowStepFilled } from "../../utils/progress";
+
+function NoteDialog({
+  open,
+  value,
+  placeholder,
+  onChange,
+  onClose,
+}: {
+  open: boolean;
+  value: string;
+  placeholder: string;
+  onChange: (value: string) => void;
+  onClose: () => void;
+}) {
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const box = boxRef.current;
+    if (!box) return;
+    const pin = () => {
+      const vv = window.visualViewport;
+      const visibleTop = vv?.offsetTop ?? 0;
+      const visibleH = vv?.height ?? window.innerHeight;
+      const h = box.offsetHeight;
+      const top = visibleTop + Math.max(12, (visibleH - h) / 2);
+      box.style.top = `${Math.round(top)}px`;
+      box.style.maxHeight = `${Math.max(160, Math.round(visibleH - 24))}px`;
+    };
+    pin();
+    window.visualViewport?.addEventListener("resize", pin);
+    window.visualViewport?.addEventListener("scroll", pin);
+    return () => {
+      window.visualViewport?.removeEventListener("resize", pin);
+      window.visualViewport?.removeEventListener("scroll", pin);
+    };
+  }, [open, value]);
+
+  if (!open) return null;
+  const root = document.getElementById("sheet-portal-root") ?? document.body;
+  return createPortal(
+    <div className="center-dialog-backdrop" onClick={onClose} role="presentation">
+      <div
+        ref={boxRef}
+        className="center-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="问题描述"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="center-dialog-title">问题描述</div>
+        <textarea
+          rows={4}
+          autoFocus
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        />
+        <button type="button" className="btn primary block" onClick={onClose}>
+          完成
+        </button>
+      </div>
+    </div>,
+    root,
+  );
+}
 
 function stepStatus(s: FlowStep): "pending" | "ok" | "out" {
   if (!s.qcDone) return "pending";
@@ -61,6 +128,7 @@ export function MobileFlowDoc() {
   const [sheetIdx, setSheetIdx] = useState<number | null>(null);
   const [problemIdx, setProblemIdx] = useState<number | null>(null);
   const [baseEdit, setBaseEdit] = useState(false);
+  const [noteOpen, setNoteOpen] = useState(false);
 
   useEffect(() => {
     if (src) setDoc(applyFlowHeaderDefaults(structuredClone(src)));
@@ -454,9 +522,13 @@ export function MobileFlowDoc() {
         stickyDone
         itemIndex={sheetIdx ?? undefined}
         itemCount={doc.steps.length}
-        onClose={() => setSheetIdx(null)}
+        onClose={() => {
+          setNoteOpen(false);
+          setSheetIdx(null);
+        }}
         onDone={() => {
           if (sheetIdx != null && !confirmStep(sheetIdx)) return;
+          setNoteOpen(false);
           setSheetIdx(null);
         }}
       >
@@ -473,24 +545,31 @@ export function MobileFlowDoc() {
             </div>
             <JudgmentChips
               value={sheetStep.qcConclusion}
-              onChange={(qcConclusion) => setStepQcConclusion(sheetIdx, qcConclusion)}
+              onChange={(qcConclusion) => {
+                setStepQcConclusion(sheetIdx, qcConclusion);
+                setNoteOpen(qcConclusion === "不合格");
+              }}
               optionLabels={{ ok: "专检合格", out: "专检不合格" }}
             />
-            {sheetStep.qcConclusion === "不合格" && sheetStepProblem && sheetStepProblemIdx >= 0 ? (
-              <div className="field">
-                <label htmlFor="step-problem-note">问题描述</label>
-                <textarea
-                  id="step-problem-note"
-                  rows={3}
-                  placeholder={`描述「${sheetStep.name}」发现的问题…`}
-                  value={sheetStepProblem.note}
-                  onChange={(e) => patchProblem(sheetStepProblemIdx, { note: e.target.value })}
-                />
-              </div>
+            {sheetStep.qcConclusion === "不合格" ? (
+              <button type="button" className="problem-launch" onClick={() => setNoteOpen(true)}>
+                <span className="problem-launch-label">问题描述</span>
+                <span className="problem-launch-value">
+                  {sheetStepProblem?.note.trim() || "点击填写"}
+                </span>
+              </button>
             ) : null}
           </div>
         ) : null}
       </ItemSheet>
+
+      <NoteDialog
+        open={noteOpen && sheetStepProblemIdx >= 0}
+        value={sheetStepProblem?.note ?? ""}
+        placeholder={sheetStep ? `描述「${sheetStep.name}」发现的问题…` : "描述发现的问题…"}
+        onChange={(note) => patchProblem(sheetStepProblemIdx, { note })}
+        onClose={() => setNoteOpen(false)}
+      />
     </>
   );
 }

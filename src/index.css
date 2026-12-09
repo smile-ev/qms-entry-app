@@ -219,6 +219,7 @@ body:has(.mobile-shell.list-mode),
   position: sticky;
   top: 0;
   z-index: 20;
+  flex-shrink: 0;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
   padding: 12px 14px 10px;
@@ -645,6 +646,18 @@ body:has(.mobile-shell.list-mode),
 
 .mobile-shell.form-mode {
   background: var(--bg);
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+html:has(.mobile-shell.form-mode),
+body:has(.mobile-shell.form-mode),
+#root:has(.mobile-shell.form-mode) {
+  height: 100%;
+  overflow: hidden;
 }
 
 .mobile-shell.form-mode .mobile-top.doc-mini {
@@ -666,6 +679,12 @@ body:has(.mobile-shell.list-mode),
 
 .mobile-shell.form-mode .mobile-body {
   background: var(--bg);
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .mobile-shell.form-mode .btn.primary {
@@ -1204,6 +1223,74 @@ button.doc-section-btn {
   font-size: 12px;
   font-weight: 500;
   color: var(--brand);
+}
+
+.problem-launch {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--input);
+  text-align: left;
+  cursor: pointer;
+}
+
+.problem-launch-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.problem-launch-value {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.center-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.center-dialog {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%);
+  z-index: 61;
+  width: min(360px, calc(100% - 40px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.16);
+}
+
+.center-dialog-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.center-dialog textarea {
+  width: 100%;
+  min-height: 120px;
+  resize: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  background: var(--input);
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 .self-ref.is-open {
