@@ -42,8 +42,10 @@ export function ItemSheet({
   const progressLabel = hasProgress ? `${itemIndex! + 1} / ${itemCount}` : null;
   const footerMode = stickyDone || hasProgress;
   const backdropRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const scrollLockRef = useRef<{ y: number; body: string; html: string } | null>(null);
+  const focusTimersRef = useRef<number[]>([]);
 
   useEffect(() => {
     if (!open) return;
@@ -58,13 +60,17 @@ export function ItemSheet({
       body: document.body.style.cssText,
       html: document.documentElement.style.cssText,
     };
+    const lockH = Math.round(window.visualViewport?.height ?? window.innerHeight);
     document.documentElement.style.overflow = "hidden";
     document.documentElement.style.overscrollBehavior = "none";
+    document.documentElement.style.height = `${lockH}px`;
     document.body.style.position = "fixed";
     document.body.style.top = `-${y}px`;
     document.body.style.left = "0";
     document.body.style.right = "0";
     document.body.style.width = "100%";
+    document.body.style.maxWidth = "100%";
+    document.body.style.height = `${lockH}px`;
     document.body.style.overflow = "hidden";
     document.body.style.overscrollBehavior = "none";
     document.body.classList.add("sheet-open");
@@ -110,6 +116,170 @@ export function ItemSheet({
     return () => backdrop.removeEventListener("touchmove", onTouchMove);
   }, [open]);
 
+  // iOS / 微信：把弹层钉在 visualViewport 内，并强制滚动焦点控件到键盘上方
+  useEffect(() => {
+    if (!open) return;
+    const backdrop = backdropRef.current;
+    const sheet = sheetRef.current;
+    const body = bodyRef.current;
+    if (!backdrop || !sheet || !body) return;
+
+    const clearFocusTimers = () => {
+      focusTimersRef.current.forEach((id) => window.clearTimeout(id));
+      focusTimersRef.current = [];
+    };
+
+    const isField = (el: Element | null): el is HTMLElement =>
+      !!el &&
+      (el instanceof HTMLInputElement ||
+        el instanceof HTMLTextAreaElement ||
+        el instanceof HTMLSelectElement);
+
+    const resetViewportPin = () => {
+      backdrop.style.top = "";
+      backdrop.style.height = "";
+      backdrop.style.bottom = "";
+      backdrop.style.left = "";
+      backdrop.style.right = "";
+      backdrop.classList.remove("keyboard-open");
+      sheet.style.maxHeight = "";
+      sheet.style.height = "";
+      sheet.style.transform = "";
+      sheet.style.marginBottom = "";
+      sheet.classList.remove("keyboard-open");
+      sheet.style.removeProperty("--keyboard-inset");
+      sheet.style.removeProperty("--sheet-vv-height");
+    };
+
+    const scrollFieldIntoView = () => {
+      const el = document.activeElement;
+      if (!isField(el) || !body.contains(el)) return;
+
+      const vv = window.visualViewport;
+      const footer = sheet.querySelector(".sheet-footer-bar") as HTMLElement | null;
+      const footerH = footer?.offsetHeight ?? 0;
+      const vvTop = vv?.offsetTop ?? 0;
+      const vvBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+      // 目标：输入框底部落在「可视区底部 - 底栏 - 余量」之上
+      const safeBottom = vvBottom - footerH - 20;
+      const rect = el.getBoundingClientRect();
+
+      if (rect.bottom > safeBottom || rect.top < vvTop + 12) {
+        body.scrollTop += rect.bottom - safeBottom + 12;
+      }
+
+      // iOS 对 smooth 不稳定，用 instant；再按相对位置微调一次
+      try {
+        el.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" as ScrollBehavior });
+      } catch {
+        el.scrollIntoView(false);
+      }
+
+      requestAnimationFrame(() => {
+        const r2 = el.getBoundingClientRect();
+        const stillCovered = r2.bottom > safeBottom - 4;
+        if (stillCovered) {
+          body.scrollTop += r2.bottom - safeBottom + 24;
+        }
+      });
+    };
+
+    const pinToVisualViewport = () => {
+      const vv = window.visualViewport;
+      // overlays-content 下 layout 高度基本不变；用 innerHeight 作基准即可
+      const layoutH = window.innerHeight || document.documentElement.clientHeight;
+
+      if (!vv) {
+        resetViewportPin();
+        return;
+      }
+
+      // iOS 微信常见：height 变小，或 offsetTop 上移；两者都算键盘侵占
+      const covered = Math.max(0, Math.round(layoutH - vv.height - vv.offsetTop));
+      const focused = isField(document.activeElement) && body.contains(document.activeElement);
+      const keyboardLikely =
+        covered > 80 || (focused && vv.height < layoutH * 0.88);
+
+      if (!keyboardLikely) {
+        resetViewportPin();
+        return;
+      }
+
+      const top = Math.max(0, Math.round(vv.offsetTop));
+      const height = Math.max(120, Math.round(vv.height));
+
+      // 将遮罩钉在可视区内：键盘区域不再盖住弹层；弹层高度跟随内容，不超过可视区
+      backdrop.style.left = "0";
+      backdrop.style.right = "0";
+      backdrop.style.width = "100%";
+      backdrop.style.top = `${top}px`;
+      backdrop.style.height = `${height}px`;
+      backdrop.style.bottom = "auto";
+
+      backdrop.classList.add("keyboard-open");
+      sheet.classList.add("keyboard-open");
+      sheet.style.setProperty("--keyboard-inset", `${covered}px`);
+      sheet.style.setProperty("--sheet-vv-height", `${height}px`);
+      sheet.style.maxHeight = `${height}px`;
+      sheet.style.height = "auto";
+      sheet.style.marginBottom = "0";
+      sheet.style.transform = "none";
+      sheet.style.width = "100%";
+
+      scrollFieldIntoView();
+    };
+
+    const scheduleAdjust = () => {
+      clearFocusTimers();
+      // iOS 键盘动画约 250–500ms，多拍校正
+      focusTimersRef.current = [0, 50, 150, 300, 450, 700, 1000].map((ms) =>
+        window.setTimeout(() => {
+          pinToVisualViewport();
+          scrollFieldIntoView();
+        }, ms),
+      );
+    };
+
+    const onFocusIn = (e: FocusEvent) => {
+      if (!isField(e.target as Element)) return;
+      scheduleAdjust();
+    };
+
+    const onFocusOut = () => {
+      clearFocusTimers();
+      focusTimersRef.current = [
+        window.setTimeout(() => {
+          const active = document.activeElement;
+          if (!isField(active) || !body.contains(active)) {
+            resetViewportPin();
+          }
+        }, 120),
+      ];
+    };
+
+    pinToVisualViewport();
+    body.addEventListener("focusin", onFocusIn);
+    body.addEventListener("focusout", onFocusOut);
+    // capture 更早接到 textarea focus（iOS 有时 focusin 延迟）
+    body.addEventListener("focus", onFocusIn, true);
+    window.visualViewport?.addEventListener("resize", pinToVisualViewport);
+    window.visualViewport?.addEventListener("scroll", pinToVisualViewport);
+    window.addEventListener("resize", pinToVisualViewport);
+    window.addEventListener("orientationchange", scheduleAdjust);
+
+    return () => {
+      clearFocusTimers();
+      body.removeEventListener("focusin", onFocusIn);
+      body.removeEventListener("focusout", onFocusOut);
+      body.removeEventListener("focus", onFocusIn, true);
+      window.visualViewport?.removeEventListener("resize", pinToVisualViewport);
+      window.visualViewport?.removeEventListener("scroll", pinToVisualViewport);
+      window.removeEventListener("resize", pinToVisualViewport);
+      window.removeEventListener("orientationchange", scheduleAdjust);
+      resetViewportPin();
+    };
+  }, [open]);
+
   if (!open) return null;
 
   const finish = () => (onDone ?? onClose)();
@@ -123,6 +293,7 @@ export function ItemSheet({
       role="presentation"
     >
       <div
+        ref={sheetRef}
         className={`bottom-sheet ${placed === "bottom" ? "sheet-bottom" : "sheet-top"}${
           footerMode ? " sheet-footer-mode" : ""
         }`}

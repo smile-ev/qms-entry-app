@@ -18,7 +18,7 @@ export function BaseInfoCard({
   facts?: BaseInfoFact[];
   onEdit: () => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const fields = facts.filter((f) => !f.tag);
   const tags = facts.filter((f) => f.tag && f.value);
   const hasDetail = fields.length > 0 || tags.length > 0;

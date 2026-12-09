@@ -236,18 +236,10 @@ export function MobileHome() {
   }
 
   const empty = rows.length === 0;
-  const stampNo = parseQcStamp(DEFAULTS.qcStamp).no;
 
   return (
     <div className="home-page">
-      <header className="home-hero">
-        <div className="home-hero-top">
-          <div>
-            <div className="home-title">检验单据</div>
-            <div className="home-sub">选择零件开始填报</div>
-          </div>
-          <span className="home-stamp">专检 {stampNo}</span>
-        </div>
+      <header className="home-filter-bar">
         <nav className="home-tabs" aria-label="单据类型">
           {(
             [
@@ -268,10 +260,7 @@ export function MobileHome() {
             </button>
           ))}
         </nav>
-      </header>
-
-      <main className="home-sheet">
-        <div className="home-pills" role="tablist" aria-label="完成状态">
+        <div className="home-status-tabs" role="tablist" aria-label="完成状态">
           {(
             [
               ["all", "全部", summary.total],
@@ -283,14 +272,19 @@ export function MobileHome() {
             <button
               key={key}
               type="button"
-              className={`home-pill ${statusFilter === key ? "on" : ""}`}
+              role="tab"
+              aria-selected={statusFilter === key}
+              className={`home-status-tab ${statusFilter === key ? "on" : ""}`}
               onClick={() => setStatusFilter(key)}
             >
-              {label} {n}
+              {label}
+              <em>{n}</em>
             </button>
           ))}
         </div>
+      </header>
 
+      <main className="home-sheet">
         {empty ? <div className="empty-block">没有匹配的单据</div> : null}
 
         {empty ? null : (
