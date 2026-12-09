@@ -1,4 +1,17 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+
+function getSheetPortalRoot() {
+  const id = "sheet-portal-root";
+  let el = document.getElementById(id);
+  if (!el) {
+    el = document.createElement("div");
+    el.id = id;
+    // 挂在 html 下、body 外，避免 body 滚动锁（position:fixed）把遮罩裁出断层
+    document.documentElement.appendChild(el);
+  }
+  return el;
+}
 
 export function ItemSheet({
   open,
@@ -60,17 +73,17 @@ export function ItemSheet({
       body: document.body.style.cssText,
       html: document.documentElement.style.cssText,
     };
-    const lockH = Math.round(window.visualViewport?.height ?? window.innerHeight);
+    // 只锁滚动，不裁 body 高度。裁成视口高 + top:-scrollY 会在列表下半区打开时
+    // 让底层/遮罩盖不全，底部出现断层。
     document.documentElement.style.overflow = "hidden";
     document.documentElement.style.overscrollBehavior = "none";
-    document.documentElement.style.height = `${lockH}px`;
     document.body.style.position = "fixed";
     document.body.style.top = `-${y}px`;
     document.body.style.left = "0";
     document.body.style.right = "0";
     document.body.style.width = "100%";
     document.body.style.maxWidth = "100%";
-    document.body.style.height = `${lockH}px`;
+    document.body.style.height = "";
     document.body.style.overflow = "hidden";
     document.body.style.overscrollBehavior = "none";
     document.body.classList.add("sheet-open");
@@ -285,7 +298,7 @@ export function ItemSheet({
   const finish = () => (onDone ?? onClose)();
   const placed = footerMode ? "bottom" : from;
 
-  return (
+  return createPortal(
     <div
       ref={backdropRef}
       className={`sheet-backdrop ${placed === "bottom" ? "from-bottom" : "from-top"}`}
@@ -345,6 +358,7 @@ export function ItemSheet({
           </div>
         ) : null}
       </div>
-    </div>
+    </div>,
+    getSheetPortalRoot(),
   );
 }

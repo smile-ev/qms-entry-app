@@ -61,15 +61,10 @@ export function MobileFlowDoc() {
   const [sheetIdx, setSheetIdx] = useState<number | null>(null);
   const [problemIdx, setProblemIdx] = useState<number | null>(null);
   const [baseEdit, setBaseEdit] = useState(false);
-  const [selfOpen, setSelfOpen] = useState(false);
 
   useEffect(() => {
     if (src) setDoc(applyFlowHeaderDefaults(structuredClone(src)));
   }, [src?.id, src?.updatedAt]);
-
-  useEffect(() => {
-    if (sheetIdx != null) setSelfOpen(false);
-  }, [sheetIdx]);
 
   const sheetStep = sheetIdx != null ? doc?.steps[sheetIdx] : undefined;
   const sheetProblem = problemIdx != null ? doc?.header.problemNotes[problemIdx] : undefined;
@@ -467,36 +462,14 @@ export function MobileFlowDoc() {
       >
         {sheetStep && sheetIdx != null ? (
           <div className="stack form-stack qc-compact">
-            <div className={`self-ref${selfOpen ? " is-open" : ""}`}>
-              <button
-                type="button"
-                className="self-ref-summary"
-                aria-expanded={selfOpen}
-                onClick={() => setSelfOpen((v) => !v)}
-              >
+            <div className="self-ref">
+              <div className="self-ref-summary">
                 <span className="self-ref-text">
                   {colorJudgmentText(
                     `自检 ${[sheetStep.selfUser, sheetStep.selfConclusion, sheetStep.selfTime].filter(Boolean).join(" · ") || "--"}`,
                   )}
                 </span>
-                <span className="self-ref-hint">{selfOpen ? "收起" : "详情"}</span>
-              </button>
-              {selfOpen ? (
-                <dl className="self-flat-grid self-ref-detail">
-                  <div className="self-flat-cell">
-                    <dt>操作者</dt>
-                    <dd>{sheetStep.selfUser || "--"}</dd>
-                  </div>
-                  <div className="self-flat-cell">
-                    <dt>自检结论</dt>
-                    <dd>{colorJudgmentText(sheetStep.selfConclusion || "--")}</dd>
-                  </div>
-                  <div className="self-flat-cell self-flat-cell-wide">
-                    <dt>自检时间</dt>
-                    <dd>{sheetStep.selfTime || "--"}</dd>
-                  </div>
-                </dl>
-              ) : null}
+              </div>
             </div>
             <JudgmentChips
               value={sheetStep.qcConclusion}

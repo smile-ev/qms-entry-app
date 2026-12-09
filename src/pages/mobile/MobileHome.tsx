@@ -66,44 +66,43 @@ function DocRow({
   mark,
 }: Omit<HomeRow, "key"> & { index: number }) {
   return (
-    <Link to={to} className={`ref-row mark-${mark}`}>
-      <span className="ref-index" aria-hidden>
-        {String(index).padStart(2, "0")}
-      </span>
-      <div className="ref-lines">
-        <div className="ref-line ref-line-title">
-          <span className="ref-title-group">
-            <span className={`ref-kind kind-${kind}`}>{kind}</span>
-            <span className="ref-title">{partName}</span>
+    <Link to={to} className={`ref-card mark-${mark}`}>
+      <div className="ref-card-head">
+        <div className="ref-card-title-row">
+          <span className="ref-index" aria-hidden>
+            {String(index).padStart(2, "0")}
           </span>
-          <span className="ref-ratio">
-            {filled}/{total}
-          </span>
+          <span className={`ref-kind kind-${kind}`}>{kind}</span>
+          <span className="ref-title">{partName}</span>
         </div>
-        <div className="ref-line ref-meta">
-          <span>{partNo}</span>
-          {formNo ? (
-            <>
-              <span className="ref-dot" aria-hidden>
-                ·
-              </span>
-              <span>{formNo}</span>
-            </>
-          ) : null}
+        <span className={`ref-status-badge mark-${mark}`}>{DOC_MARK_LABEL[mark]}</span>
+      </div>
+
+      <div className="ref-card-body">
+        <div className="ref-kv">
+          <span className="ref-k">图号</span>
+          <span className="ref-v">{partNo || "—"}</span>
         </div>
-        <div className="ref-line ref-line-foot">
-          <span className="ref-facts">{facts || "—"}</span>
-          <span className={`ref-status mark-${mark}`}>{DOC_MARK_LABEL[mark]}</span>
+        {formNo ? (
+          <div className="ref-kv">
+            <span className="ref-k">表号</span>
+            <span className="ref-v">{formNo}</span>
+          </div>
+        ) : null}
+        <div className="ref-kv">
+          <span className="ref-k">信息</span>
+          <span className="ref-v">{facts || "—"}</span>
         </div>
-        <div className="ref-line ref-people">
-          <span>自检人 {selfUser || "—"}</span>
-          <span className="ref-dot" aria-hidden>
-            ·
-          </span>
-          <span>
-            {qcLabel} {qcUser || "—"}
+        <div className="ref-kv">
+          <span className="ref-k">人员</span>
+          <span className="ref-v">
+            自检 {selfUser || "—"} · {qcLabel} {qcUser || "—"}
           </span>
         </div>
+      </div>
+
+      <div className="ref-card-foot">
+        <span className="ref-foot-meta">进度 {filled}/{total}</span>
       </div>
     </Link>
   );

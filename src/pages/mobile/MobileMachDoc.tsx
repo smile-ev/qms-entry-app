@@ -28,15 +28,10 @@ export function MobileMachDoc() {
   const [doc, setDoc] = useState<MachDoc | null>(null);
   const [sheetIdx, setSheetIdx] = useState<number | null>(null);
   const [baseEdit, setBaseEdit] = useState(false);
-  const [actualOpen, setActualOpen] = useState(false);
 
   useEffect(() => {
     if (src) setDoc(applyMachDefaults(structuredClone(src)));
   }, [src?.id, src?.updatedAt]);
-
-  useEffect(() => {
-    if (sheetIdx != null) setActualOpen(false);
-  }, [sheetIdx]);
 
   const sheetItem = sheetIdx != null ? doc?.items[sheetIdx] : undefined;
   const filledCount = useMemo(() => doc?.items.filter(machItemFilled).length ?? 0, [doc]);
@@ -240,13 +235,8 @@ export function MobileMachDoc() {
       >
         {sheetItem && sheetIdx != null ? (
           <div className="stack form-stack qc-compact">
-            <div className={`self-ref${actualOpen ? " is-open" : ""}`}>
-              <button
-                type="button"
-                className="self-ref-summary"
-                aria-expanded={actualOpen}
-                onClick={() => setActualOpen((v) => !v)}
-              >
+            <div className="self-ref">
+              <div className="self-ref-summary">
                 <span className="self-ref-text">
                   {colorJudgmentText(
                     [
@@ -261,21 +251,7 @@ export function MobileMachDoc() {
                       .join(" · "),
                   )}
                 </span>
-                <span className="self-ref-hint">{actualOpen ? "收起" : "详情"}</span>
-              </button>
-              {actualOpen ? (
-                <dl className="self-flat-grid self-ref-detail">
-                  <div className="self-flat-cell self-flat-cell-wide">
-                    <dt>加工者实测</dt>
-                    <dd>
-                      {sheetItem.actualReadings[0]?.trim() || "--"}
-                      {readingOutOfSpec(sheetItem.requirement, sheetItem.actualReadings[0] || "")
-                        ? "（超差）"
-                        : ""}
-                    </dd>
-                  </div>
-                </dl>
-              ) : null}
+              </div>
             </div>
             <div className="field">
               <label>
