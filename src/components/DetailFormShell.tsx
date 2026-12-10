@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
- * 基本信息与检验区同屏：整页上滑收起基本信息；检验标题+项目为同一卡片，仅项目列表滚动。
+ * 基本信息固定（上滑收起）；检验标题+项目为同一卡片。
+ * 检查项目在卡片内滚动；问题记录/判定跟在列表下方同区滚动。
  */
 export function DetailFormShell({
   baseInfo,
@@ -50,12 +51,10 @@ export function DetailFormShell({
     };
 
     const onWheel = (e: WheelEvent) => {
-      // 向下滚内容 / 指向上滑 → 收起
       if (e.deltaY > 6) {
         collapse();
         return;
       }
-      // 回顶方向且列表已在顶部 → 展开
       if (e.deltaY < -6 && listEl.scrollTop <= 1) {
         expand();
       }
@@ -69,7 +68,7 @@ export function DetailFormShell({
       const start = touchYRef.current;
       const y = e.touches[0]?.clientY;
       if (start == null || y == null) return;
-      const dy = start - y; // >0 手指上滑
+      const dy = start - y;
       if (dy > 14) {
         collapse();
         touchYRef.current = y;
@@ -122,10 +121,11 @@ export function DetailFormShell({
           <div className={`inspect-panel-list${compact ? " is-compact" : ""}`}>
             {list}
           </div>
+          {children ? (
+            <div className="inspect-panel-footer">{children}</div>
+          ) : null}
         </div>
       </section>
-
-      {children ? <div className="form-after-panel">{children}</div> : null}
     </main>
   );
 }

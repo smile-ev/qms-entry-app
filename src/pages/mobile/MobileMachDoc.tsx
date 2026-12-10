@@ -3,12 +3,12 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { BaseInfoCard } from "../../components/BaseInfoCard";
 import { DateField } from "../../components/DateField";
 import { DetailFormShell } from "../../components/DetailFormShell";
+import { FlowBottomBar } from "../../components/FlowBottomBar";
+import { TapField } from "../../components/FieldInputDialog";
 import { InspectGroupList } from "../../components/InspectGroupList";
 import { InspectItemCard, colorJudgmentText } from "../../components/InspectItemCard";
 import { ItemSheet } from "../../components/ItemSheet";
 import { ReadingGrid } from "../../components/ReadingGrid";
-import { JudgmentChips } from "../../components/JudgmentChips";
-import { SaveBar } from "../../components/SaveBar";
 import { toast } from "../../components/Toast";
 import { useStore } from "../../context/StoreContext";
 import type { MachDoc, MachItem } from "../../types";
@@ -49,13 +49,15 @@ export function MobileMachDoc() {
   }
 
   const allDone = filledCount >= doc.items.length && doc.items.length > 0;
-  const save = () => {
+  const judgeAndSave = (inspectorJudgment: "合格" | "不合格") => {
     if (!allDone) {
       toast(`还有 ${doc.items.length - filledCount} 项未完成，不能保存`);
       return;
     }
-    updateMach(finalizeMachForSave(doc));
-    toast("已保存");
+    const next = { ...doc, inspectorJudgment };
+    setDoc(next);
+    updateMach(finalizeMachForSave(next));
+    toast(inspectorJudgment === "合格" ? "已判定合格并保存" : "已判定不合格并保存");
     nav("/m");
   };
 
@@ -116,8 +118,8 @@ export function MobileMachDoc() {
                   title={`${String(it.seq).padStart(2, "0")} ${it.content}`}
                   requirement={it.requirement}
                   summaryLines={[
-                    [actual, rough].filter(Boolean).join("　"),
-                    recheck,
+                    actual,
+                    [recheck, rough].filter(Boolean).join("　"),
                   ]}
                   status={status}
                   labels={{ ok: "正常", out: "超差", pending: "待完成" }}
@@ -127,22 +129,13 @@ export function MobileMachDoc() {
             }}
           />
         }
-      >
-        <section className="form-block">
-          <div className="section-head">完工判定</div>
-          <JudgmentChips
-            value={doc.inspectorJudgment}
-            onChange={(inspectorJudgment) => setDoc({ ...doc, inspectorJudgment })}
-            optionLabels={{ ok: "检验合格", out: "检验不合格" }}
-          />
-        </section>
-      </DetailFormShell>
+      />
 
-      <SaveBar
-        onSave={save}
-        label="保存机加记录"
+      <FlowBottomBar
+        judgment={doc.inspectorJudgment}
         disabled={!allDone}
         progress={`${filledCount}/${doc.items.length}`}
+        onJudge={judgeAndSave}
       />
 
       <ItemSheet
@@ -169,9 +162,10 @@ export function MobileMachDoc() {
             <div className="form-row">
               <div className="field">
                 <label>订单号</label>
-                <input
+                <TapField
+                  label="订单号"
                   value={h.orderNo}
-                  onChange={(e) => setDoc({ ...doc, header: { ...h, orderNo: e.target.value } })}
+                  onChange={(orderNo) => setDoc({ ...doc, header: { ...h, orderNo } })}
                 />
               </div>
               <div className="field">
@@ -185,9 +179,10 @@ export function MobileMachDoc() {
             <div className="form-row">
               <div className="field">
                 <label>可追溯性编号</label>
-                <input
+                <TapField
+                  label="可追溯性编号"
                   value={h.traceNo}
-                  onChange={(e) => setDoc({ ...doc, header: { ...h, traceNo: e.target.value } })}
+                  onChange={(traceNo) => setDoc({ ...doc, header: { ...h, traceNo } })}
                 />
               </div>
               <div className="field">
@@ -209,7 +204,9 @@ export function MobileMachDoc() {
                 <input
                   type="checkbox"
                   checked={h.isCritical}
-                  onChange={(e) => setDoc({ ...doc, header: { ...h, isCritical: e.target.checked } })}
+                  onChange={(e) =>
+                    setDoc({ ...doc, header: { ...h, isCritical: e.target.checked } })
+                  }
                 />
               </label>
             </div>
@@ -270,18 +267,17 @@ export function MobileMachDoc() {
             </section>
             <section className="sheet-group">
               <div className="sheet-group-title">粗糙度</div>
-              <div className="field">
-                <input
-                  value={sheetItem.roughness}
-                  placeholder="如 6.3"
-                  inputMode="decimal"
-                  onChange={(e) => {
-                    const items = [...doc.items];
-                    items[sheetIdx] = { ...items[sheetIdx], roughness: e.target.value };
-                    setDoc({ ...doc, items });
-                  }}
-                />
-              </div>
+              <TapField
+                label="粗糙度"
+                value={sheetItem.roughness}
+                placeholder="如 6.3"
+                inputMode="decimal"
+                onChange={(roughness) => {
+                  const items = [...doc.items];
+                  items[sheetIdx] = { ...items[sheetIdx], roughness };
+                  setDoc({ ...doc, items });
+                }}
+              />
             </section>
           </div>
         ) : null}

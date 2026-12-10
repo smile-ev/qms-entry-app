@@ -3,12 +3,12 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { BaseInfoCard } from "../../components/BaseInfoCard";
 import { DateField } from "../../components/DateField";
 import { DetailFormShell } from "../../components/DetailFormShell";
+import { FlowBottomBar } from "../../components/FlowBottomBar";
+import { TapField } from "../../components/FieldInputDialog";
 import { InspectGroupList } from "../../components/InspectGroupList";
 import { InspectItemCard } from "../../components/InspectItemCard";
 import { ItemSheet } from "../../components/ItemSheet";
-import { JudgmentChips } from "../../components/JudgmentChips";
 import { ReadingGrid } from "../../components/ReadingGrid";
-import { SaveBar } from "../../components/SaveBar";
 import { toast } from "../../components/Toast";
 import { useStore } from "../../context/StoreContext";
 import type { StructDoc } from "../../types";
@@ -49,13 +49,15 @@ export function MobileStructDoc() {
   }
 
   const allDone = filledCount >= doc.items.length && doc.items.length > 0;
-  const save = () => {
+  const judgeAndSave = (judgment: "合格" | "不合格") => {
     if (!allDone) {
       toast(`还有 ${doc.items.length - filledCount} 项未完成，不能保存`);
       return;
     }
-    updateStruct(finalizeStructForSave(doc));
-    toast("已保存");
+    const next = { ...doc, judgment };
+    setDoc(next);
+    updateStruct(finalizeStructForSave(next));
+    toast(judgment === "合格" ? "已判定合格并保存" : "已判定不合格并保存");
     nav("/m");
   };
 
@@ -124,22 +126,13 @@ export function MobileStructDoc() {
             }}
           />
         }
-      >
-        <section className="form-block">
-          <div className="section-head">完工判定</div>
-          <JudgmentChips
-            value={doc.judgment}
-            onChange={(judgment) => setDoc({ ...doc, judgment })}
-            optionLabels={{ ok: "检验合格", out: "检验不合格" }}
-          />
-        </section>
-      </DetailFormShell>
+      />
 
-      <SaveBar
-        onSave={save}
-        label="保存结构检验"
+      <FlowBottomBar
+        judgment={doc.judgment}
         disabled={!allDone}
         progress={`${filledCount}/${doc.items.length}`}
+        onJudge={judgeAndSave}
       />
 
       <ItemSheet
@@ -166,9 +159,10 @@ export function MobileStructDoc() {
             <div className="form-row">
               <div className="field">
                 <label>订单号</label>
-                <input
+                <TapField
+                  label="订单号"
                   value={h.orderNo}
-                  onChange={(e) => setDoc({ ...doc, header: { ...h, orderNo: e.target.value } })}
+                  onChange={(orderNo) => setDoc({ ...doc, header: { ...h, orderNo } })}
                 />
               </div>
               <div className="field">
@@ -182,41 +176,43 @@ export function MobileStructDoc() {
             <div className="form-row">
               <div className="field">
                 <label>可追溯性编号</label>
-                <input
+                <TapField
+                  label="可追溯性编号"
                   value={h.traceNo}
-                  onChange={(e) => setDoc({ ...doc, header: { ...h, traceNo: e.target.value } })}
+                  onChange={(traceNo) => setDoc({ ...doc, header: { ...h, traceNo } })}
                 />
               </div>
               <div className="field">
                 <label>班组</label>
-                <input
+                <TapField
+                  label="班组"
                   value={h.team}
-                  onChange={(e) => setDoc({ ...doc, header: { ...h, team: e.target.value } })}
+                  onChange={(team) => setDoc({ ...doc, header: { ...h, team } })}
                 />
               </div>
             </div>
             <div className="form-row">
               <div className="field">
                 <label>交检数</label>
-                <input
-                  type="number"
-                  min={1}
-                  value={h.submitQty}
-                  onChange={(e) =>
-                    setDoc({ ...doc, header: { ...h, submitQty: Number(e.target.value) || 1 } })
+                <TapField
+                  label="交检数"
+                  value={String(h.submitQty)}
+                  inputMode="numeric"
+                  onChange={(v) =>
+                    setDoc({ ...doc, header: { ...h, submitQty: Number(v) || 1 } })
                   }
                 />
               </div>
               <div className="field">
                 <label>检验数</label>
-                <input
-                  type="number"
-                  min={1}
-                  value={h.inspectQty}
-                  onChange={(e) =>
+                <TapField
+                  label="检验数"
+                  value={String(h.inspectQty)}
+                  inputMode="numeric"
+                  onChange={(v) =>
                     setDoc({
                       ...doc,
-                      header: { ...h, inspectQty: Math.max(1, Number(e.target.value) || 1) },
+                      header: { ...h, inspectQty: Math.max(1, Number(v) || 1) },
                     })
                   }
                 />
@@ -236,7 +232,9 @@ export function MobileStructDoc() {
                 <input
                   type="checkbox"
                   checked={h.isCritical}
-                  onChange={(e) => setDoc({ ...doc, header: { ...h, isCritical: e.target.checked } })}
+                  onChange={(e) =>
+                    setDoc({ ...doc, header: { ...h, isCritical: e.target.checked } })
+                  }
                 />
               </label>
             </div>

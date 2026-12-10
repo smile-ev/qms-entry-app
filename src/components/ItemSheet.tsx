@@ -154,12 +154,20 @@ export function ItemSheet({
 
     const resetViewportPin = () => {
       backdrop.classList.remove("keyboard-open");
+      sheet.classList.remove("keyboard-open");
+      backdrop.style.top = "";
+      backdrop.style.left = "";
+      backdrop.style.width = "";
+      backdrop.style.height = "";
+      backdrop.style.right = "";
+      backdrop.style.bottom = "";
+      backdrop.style.minHeight = "";
       sheet.style.maxHeight = "";
       sheet.style.height = "";
       sheet.style.minHeight = "";
-      sheet.style.transform = "";
+      sheet.style.width = "";
       sheet.style.marginBottom = "";
-      sheet.classList.remove("keyboard-open");
+      sheet.style.transform = "";
       sheet.style.removeProperty("--keyboard-inset");
       sheet.style.removeProperty("--sheet-vv-height");
     };
@@ -168,13 +176,11 @@ export function ItemSheet({
       const el = document.activeElement;
       if (!isField(el) || !body.contains(el)) return;
 
-      const vv = window.visualViewport;
-      const vvTop = vv?.offsetTop ?? 0;
-      const vvBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
       const footer = sheet.querySelector(".sheet-footer-bar") as HTMLElement | null;
-      const footerTop = footer?.getBoundingClientRect().top ?? vvBottom;
-      const safeBottom = Math.min(footerTop, vvBottom) - 12;
-      const safeTop = Math.max(vvTop + 8, body.getBoundingClientRect().top + 4);
+      const bodyRect = body.getBoundingClientRect();
+      const footerTop = footer?.getBoundingClientRect().top ?? bodyRect.bottom;
+      const safeBottom = Math.min(footerTop, bodyRect.bottom) - 12;
+      const safeTop = bodyRect.top + 8;
       const rect = el.getBoundingClientRect();
       const room = safeBottom - safeTop;
       if (rect.height > room) {
@@ -182,14 +188,17 @@ export function ItemSheet({
         return;
       }
       if (rect.bottom > safeBottom) {
-        body.scrollTop += rect.bottom - safeBottom + 16;
+        body.scrollTop += rect.bottom - safeBottom + 20;
       } else if (rect.top < safeTop) {
         body.scrollTop -= safeTop - rect.top + 8;
       }
     };
 
-    // 弹层打开时的布局高度。键盘弹出后 innerHeight / visualViewport 会变小，不能再用变小后的值当全屏。
-    const baseHeight = window.innerHeight || document.documentElement.clientHeight;
+    // 布局视口高度（键盘未弹时）。iOS 键盘弹起后不要再用缩小后的 innerHeight 去叠 margin。
+    const layoutHeight = Math.max(
+      window.innerHeight || 0,
+      document.documentElement.clientHeight || 0,
+    );
 
     const pinToVisualViewport = () => {
       const vv = window.visualViewport;
@@ -202,47 +211,50 @@ export function ItemSheet({
         navigator as Navigator & { virtualKeyboard?: { boundingRect?: { height: number } } }
       ).virtualKeyboard;
       const vkHeight = Math.round(vk?.boundingRect?.height ?? 0);
-      const vvBottom = vv.offsetTop + vv.height;
-      // 只认实测到的键盘高度。按比例猜会把弹层截短，底下漏出单据列表。
       const covered = Math.max(
         0,
-        Math.round(baseHeight - vvBottom),
-        Math.round(baseHeight - window.innerHeight),
+        Math.round(layoutHeight - (vv.offsetTop + vv.height)),
         vkHeight,
       );
       const focused = isField(document.activeElement) && body.contains(document.activeElement);
 
-      if (covered < 120) {
+      if (covered < 100 && !focused) {
         resetViewportPin();
-        if (focused) scrollFieldIntoView();
+        return;
+      }
+      if (covered < 100) {
+        // 焦点还在，但键盘高度尚未稳定：先滚到可见，等下次 resize
+        scrollFieldIntoView();
         return;
       }
 
-      const visibleH = Math.max(180, Math.round(Math.min(vv.height, baseHeight - covered)));
+      // 把遮罩钉在 visualViewport 矩形内，弹层铺满遮罩。
+      // 不再用 marginBottom 抬升——iOS fixed 已随可视区收缩，再抬会在键盘上方露底。
+      const top = Math.round(vv.offsetTop);
+      const left = Math.round(vv.offsetLeft);
+      const width = Math.round(vv.width);
+      const height = Math.max(180, Math.round(vv.height));
 
-      // 遮罩始终铺满，避免底下露出列表；只把弹层底部抬到键盘上沿
       backdrop.classList.add("keyboard-open");
       sheet.classList.add("keyboard-open");
-      sheet.style.setProperty("--keyboard-inset", `${covered}px`);
-      sheet.style.setProperty("--sheet-vv-height", `${visibleH}px`);
-      sheet.style.marginBottom = `${covered}px`;
-      sheet.style.maxHeight = `${visibleH}px`;
-      sheet.style.minHeight = "0";
-      sheet.style.height = "auto";
-      sheet.style.transform = "none";
-      if (sheet.scrollHeight > visibleH) {
-        sheet.style.height = `${visibleH}px`;
-      }
+      backdrop.style.top = `${top}px`;
+      backdrop.style.left = `${left}px`;
+      backdrop.style.width = `${width}px`;
+      backdrop.style.height = `${height}px`;
+      backdrop.style.right = "auto";
+      backdrop.style.bottom = "auto";
+      backdrop.style.minHeight = "0";
 
-      // 有的浏览器里 fixed 已经跟着可视区缩短，再抬一次会在弹层和键盘之间留空
+      sheet.style.setProperty("--keyboard-inset", `${covered}px`);
+      sheet.style.setProperty("--sheet-vv-height", `${height}px`);
+      sheet.style.marginBottom = "0";
+      sheet.style.width = "100%";
+      sheet.style.maxHeight = "100%";
+      sheet.style.height = "100%";
+      sheet.style.minHeight = "0";
+      sheet.style.transform = "none";
+
       requestAnimationFrame(() => {
-        const now = window.visualViewport;
-        if (!now) return;
-        const gap = Math.round(now.height - sheet.getBoundingClientRect().bottom);
-        if (gap > 24) {
-          const current = parseFloat(sheet.style.marginBottom) || 0;
-          sheet.style.marginBottom = `${Math.max(0, current - gap)}px`;
-        }
         scrollFieldIntoView();
       });
     };
