@@ -153,14 +153,10 @@ export function ItemSheet({
         el instanceof HTMLSelectElement);
 
     const resetViewportPin = () => {
-      backdrop.style.top = "";
-      backdrop.style.height = "";
-      backdrop.style.bottom = "";
-      backdrop.style.left = "";
-      backdrop.style.right = "";
       backdrop.classList.remove("keyboard-open");
       sheet.style.maxHeight = "";
       sheet.style.height = "";
+      sheet.style.minHeight = "";
       sheet.style.transform = "";
       sheet.style.marginBottom = "";
       sheet.classList.remove("keyboard-open");
@@ -173,77 +169,82 @@ export function ItemSheet({
       if (!isField(el) || !body.contains(el)) return;
 
       const vv = window.visualViewport;
-      const footer = sheet.querySelector(".sheet-footer-bar") as HTMLElement | null;
-      const footerH = footer?.offsetHeight ?? 0;
       const vvTop = vv?.offsetTop ?? 0;
       const vvBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
-      // 目标：输入框底部落在「可视区底部 - 底栏 - 余量」之上
-      const safeBottom = vvBottom - footerH - 20;
+      const footer = sheet.querySelector(".sheet-footer-bar") as HTMLElement | null;
+      const footerTop = footer?.getBoundingClientRect().top ?? vvBottom;
+      const safeBottom = Math.min(footerTop, vvBottom) - 12;
+      const safeTop = Math.max(vvTop + 8, body.getBoundingClientRect().top + 4);
       const rect = el.getBoundingClientRect();
-
-      if (rect.bottom > safeBottom || rect.top < vvTop + 12) {
-        body.scrollTop += rect.bottom - safeBottom + 12;
+      const room = safeBottom - safeTop;
+      if (rect.height > room) {
+        body.scrollTop += rect.top - safeTop;
+        return;
       }
-
-      // iOS 对 smooth 不稳定，用 instant；再按相对位置微调一次
-      try {
-        el.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" as ScrollBehavior });
-      } catch {
-        el.scrollIntoView(false);
+      if (rect.bottom > safeBottom) {
+        body.scrollTop += rect.bottom - safeBottom + 16;
+      } else if (rect.top < safeTop) {
+        body.scrollTop -= safeTop - rect.top + 8;
       }
-
-      requestAnimationFrame(() => {
-        const r2 = el.getBoundingClientRect();
-        const stillCovered = r2.bottom > safeBottom - 4;
-        if (stillCovered) {
-          body.scrollTop += r2.bottom - safeBottom + 24;
-        }
-      });
     };
+
+    // 弹层打开时的布局高度。键盘弹出后 innerHeight / visualViewport 会变小，不能再用变小后的值当全屏。
+    const baseHeight = window.innerHeight || document.documentElement.clientHeight;
 
     const pinToVisualViewport = () => {
       const vv = window.visualViewport;
-      // overlays-content 下 layout 高度基本不变；用 innerHeight 作基准即可
-      const layoutH = window.innerHeight || document.documentElement.clientHeight;
-
       if (!vv) {
         resetViewportPin();
         return;
       }
 
-      // iOS 微信常见：height 变小，或 offsetTop 上移；两者都算键盘侵占
-      const covered = Math.max(0, Math.round(layoutH - vv.height - vv.offsetTop));
+      const vk = (
+        navigator as Navigator & { virtualKeyboard?: { boundingRect?: { height: number } } }
+      ).virtualKeyboard;
+      const vkHeight = Math.round(vk?.boundingRect?.height ?? 0);
+      const vvBottom = vv.offsetTop + vv.height;
+      // 只认实测到的键盘高度。按比例猜会把弹层截短，底下漏出单据列表。
+      const covered = Math.max(
+        0,
+        Math.round(baseHeight - vvBottom),
+        Math.round(baseHeight - window.innerHeight),
+        vkHeight,
+      );
       const focused = isField(document.activeElement) && body.contains(document.activeElement);
-      const keyboardLikely =
-        covered > 80 || (focused && vv.height < layoutH * 0.88);
 
-      if (!keyboardLikely) {
+      if (covered < 120) {
         resetViewportPin();
+        if (focused) scrollFieldIntoView();
         return;
       }
 
-      const top = Math.max(0, Math.round(vv.offsetTop));
-      const height = Math.max(120, Math.round(vv.height));
+      const visibleH = Math.max(180, Math.round(Math.min(vv.height, baseHeight - covered)));
 
-      // 将遮罩钉在可视区内：键盘区域不再盖住弹层；弹层高度跟随内容，不超过可视区
-      backdrop.style.left = "0";
-      backdrop.style.right = "0";
-      backdrop.style.width = "100%";
-      backdrop.style.top = `${top}px`;
-      backdrop.style.height = `${height}px`;
-      backdrop.style.bottom = "auto";
-
+      // 遮罩始终铺满，避免底下露出列表；只把弹层底部抬到键盘上沿
       backdrop.classList.add("keyboard-open");
       sheet.classList.add("keyboard-open");
       sheet.style.setProperty("--keyboard-inset", `${covered}px`);
-      sheet.style.setProperty("--sheet-vv-height", `${height}px`);
-      sheet.style.maxHeight = `${height}px`;
+      sheet.style.setProperty("--sheet-vv-height", `${visibleH}px`);
+      sheet.style.marginBottom = `${covered}px`;
+      sheet.style.maxHeight = `${visibleH}px`;
+      sheet.style.minHeight = "0";
       sheet.style.height = "auto";
-      sheet.style.marginBottom = "0";
       sheet.style.transform = "none";
-      sheet.style.width = "100%";
+      if (sheet.scrollHeight > visibleH) {
+        sheet.style.height = `${visibleH}px`;
+      }
 
-      scrollFieldIntoView();
+      // 有的浏览器里 fixed 已经跟着可视区缩短，再抬一次会在弹层和键盘之间留空
+      requestAnimationFrame(() => {
+        const now = window.visualViewport;
+        if (!now) return;
+        const gap = Math.round(now.height - sheet.getBoundingClientRect().bottom);
+        if (gap > 24) {
+          const current = parseFloat(sheet.style.marginBottom) || 0;
+          sheet.style.marginBottom = `${Math.max(0, current - gap)}px`;
+        }
+        scrollFieldIntoView();
+      });
     };
 
     const scheduleAdjust = () => {
@@ -259,6 +260,7 @@ export function ItemSheet({
 
     const onFocusIn = (e: FocusEvent) => {
       if (!isField(e.target as Element)) return;
+      pinToVisualViewport();
       scheduleAdjust();
     };
 
@@ -311,9 +313,7 @@ export function ItemSheet({
     >
       <div
         ref={sheetRef}
-        className={`bottom-sheet ${placed === "bottom" ? "sheet-bottom" : "sheet-top"}${
-          footerMode ? " sheet-footer-mode" : ""
-        }`}
+        className={`bottom-sheet ${placed === "bottom" ? "sheet-bottom" : "sheet-top"}`}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -327,11 +327,9 @@ export function ItemSheet({
                 {meta ? <span className="sheet-meta">{meta}</span> : null}
                 {progressLabel ? <span className="sheet-progress">{progressLabel}</span> : null}
               </div>
-              {footerMode ? null : (
-                <button type="button" className="sheet-done" onClick={onClose}>
-                  {statusLabel}
-                </button>
-              )}
+              <button type="button" className="sheet-done" onClick={finish}>
+                {statusLabel}
+              </button>
             </div>
           </div>
 
@@ -353,14 +351,6 @@ export function ItemSheet({
         <div className="sheet-body" ref={bodyRef}>
           {children}
         </div>
-
-        {footerMode ? (
-          <div className="sheet-footer-bar">
-            <button type="button" className="btn primary sheet-footer-done" onClick={finish}>
-              {statusLabel}
-            </button>
-          </div>
-        ) : null}
       </div>
     </div>,
     getSheetPortalRoot(),

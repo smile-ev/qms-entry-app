@@ -12,19 +12,28 @@ export function BaseInfoCard({
   subtitle,
   facts = [],
   onEdit,
+  /** 列表上滑后由外层控制为收起态 */
+  compact = false,
 }: {
   title: string;
   subtitle: string;
   facts?: BaseInfoFact[];
   onEdit: () => void;
+  compact?: boolean;
 }) {
   const [open, setOpen] = useState(true);
   const fields = facts.filter((f) => !f.tag);
   const tags = facts.filter((f) => f.tag && f.value);
   const hasDetail = fields.length > 0 || tags.length > 0;
+  const showDetails = hasDetail && open && !compact;
+  const showToggle = hasDetail && !compact;
 
   return (
-    <section className={`form-block base-info-card${open ? " is-open" : ""}`}>
+    <section
+      className={`form-block base-info-card${showDetails ? " is-open" : " is-collapsed"}${
+        compact ? " is-compact" : ""
+      }`}
+    >
       <div
         className="base-info-head is-clickable"
         role="button"
@@ -46,7 +55,7 @@ export function BaseInfoCard({
         </span>
       </div>
 
-      {hasDetail ? (
+      {showToggle ? (
         <button
           type="button"
           className={`base-info-toggle${open ? " is-open" : ""}`}
@@ -58,8 +67,8 @@ export function BaseInfoCard({
         </button>
       ) : null}
 
-      {open && hasDetail ? (
-        <>
+      {showDetails ? (
+        <div className="base-info-details">
           {fields.length ? (
             <dl className="base-info-grid">
               {fields.map((f) => (
@@ -81,7 +90,7 @@ export function BaseInfoCard({
               ))}
             </div>
           ) : null}
-        </>
+        </div>
       ) : null}
     </section>
   );

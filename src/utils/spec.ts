@@ -109,9 +109,18 @@ export function readingsSpecStatus(requirement: string, readings: string[]): Ite
   return "ok";
 }
 
+const CIRCLED_NUMS = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
+
+/** 1 → ①；超出范围回退阿拉伯数字 */
+export function circledIndex(i: number): string {
+  return CIRCLED_NUMS[i] ?? String(i + 1);
+}
+
 export function formatReadingSummary(readings: string[], prefix = "实测"): string {
   return readings
-    .map((r, i) => (r.trim() ? `${prefix}${readings.length > 1 ? i + 1 : ""} ${r.trim()}` : ""))
+    .map((r, i) =>
+      r.trim() ? `${prefix}${readings.length > 1 ? circledIndex(i) : ""} ${r.trim()}` : "",
+    )
     .filter(Boolean)
     .join("　");
 }

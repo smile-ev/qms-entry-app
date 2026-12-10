@@ -2,8 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { BaseInfoCard } from "../../components/BaseInfoCard";
 import { DateField } from "../../components/DateField";
+import { DetailFormShell } from "../../components/DetailFormShell";
+import { InspectGroupList } from "../../components/InspectGroupList";
 import { InspectItemCard, colorJudgmentText } from "../../components/InspectItemCard";
 import { ItemSheet } from "../../components/ItemSheet";
+import { ReadingGrid } from "../../components/ReadingGrid";
 import { JudgmentChips } from "../../components/JudgmentChips";
 import { SaveBar } from "../../components/SaveBar";
 import { toast } from "../../components/Toast";
@@ -36,10 +39,6 @@ export function MobileMachDoc() {
 
   const sheetItem = sheetIdx != null ? doc?.items[sheetIdx] : undefined;
   const filledCount = useMemo(() => doc?.items.filter(machItemFilled).length ?? 0, [doc]);
-  const outCount = useMemo(
-    () => doc?.items.filter((it) => machStatus(it) === "out").length ?? 0,
-    [doc],
-  );
   if (!ready) return <div className="mobile-body empty">加载中…</div>;
   if (!doc) {
     return (
@@ -77,57 +76,58 @@ export function MobileMachDoc() {
   return (
     <>
       <header className="mobile-top doc-mini">
-        <div className="row between">
+        <div className="doc-mini-bar">
           <Link to="/m" className="btn ghost sm">
             ← 返回
           </Link>
-          <span className={`badge progress-badge ${outCount ? "danger" : ""}`}>
-            {outCount ? `超差 ${outCount}` : `已填 ${filledCount}/${doc.items.length}`}
-          </span>
+          <div className="doc-mini-title">{h.partName}</div>
         </div>
       </header>
 
-      <main className="mobile-body tight-body form-page">
-        <BaseInfoCard
-          title={h.partName}
-          subtitle={`${h.partNo} · ${doc.formNo}`}
-          facts={baseFacts}
-          onEdit={() => setBaseEdit(true)}
-        />
-
-        <section className="form-block">
-          <div className="section-head row between">
-            <span>检测项目</span>
-            <span className="section-head-meta">
-              {filledCount}/{doc.items.length}
-            </span>
-          </div>
-          <div className="inspect-list inspect-list-dense">
-            {doc.items.map((it, i) => {
+      <DetailFormShell
+        sectionTitle="检测项目"
+        sectionMeta={`${filledCount}/${doc.items.length}`}
+        baseInfo={(compact) => (
+          <BaseInfoCard
+            title={h.partName}
+            subtitle={`${h.partNo} · ${doc.formNo}`}
+            facts={baseFacts}
+            compact={compact}
+            onEdit={() => setBaseEdit(true)}
+          />
+        )}
+        list={
+          <InspectGroupList
+            items={doc.items}
+            getKey={(it) => it.seq}
+            isDone={(it) => machItemFilled(it)}
+            renderItem={(it, i) => {
               const status = machStatus(it);
-              const summary = [
-                formatReadingSummary(it.actualReadings, "加工实测") || "待实测",
-                formatReadingSummary(it.recheckReadings, "复测") || "待复测",
-                it.roughness.trim() ? `粗糙度 ${it.roughness.trim()}` : "",
-              ]
-                .filter(Boolean)
-                .join("　");
+              const actual =
+                formatReadingSummary(it.actualReadings, "加工实测") || "待实测";
+              const recheck =
+                formatReadingSummary(it.recheckReadings, "复测") || "待复测";
+              const rough = it.roughness.trim()
+                ? `粗糙度 ${it.roughness.trim()}`
+                : "";
               return (
                 <InspectItemCard
-                  key={it.seq}
                   dense
-                  title={`${it.seq} ${it.content}`}
+                  title={`${String(it.seq).padStart(2, "0")} ${it.content}`}
                   requirement={it.requirement}
-                  summary={summary}
+                  summaryLines={[
+                    [actual, rough].filter(Boolean).join("　"),
+                    recheck,
+                  ]}
                   status={status}
                   labels={{ ok: "正常", out: "超差", pending: "待完成" }}
                   onFill={() => setSheetIdx(i)}
                 />
               );
-            })}
-          </div>
-        </section>
-
+            }}
+          />
+        }
+      >
         <section className="form-block">
           <div className="section-head">完工判定</div>
           <JudgmentChips
@@ -136,13 +136,13 @@ export function MobileMachDoc() {
             optionLabels={{ ok: "检验合格", out: "检验不合格" }}
           />
         </section>
-      </main>
+      </DetailFormShell>
 
       <SaveBar
         onSave={save}
         label="保存机加记录"
         disabled={!allDone}
-        hint={allDone ? undefined : `请完成全部检测项（${filledCount}/${doc.items.length}）后再保存`}
+        progress={`${filledCount}/${doc.items.length}`}
       />
 
       <ItemSheet
@@ -220,9 +220,6 @@ export function MobileMachDoc() {
       <ItemSheet
         open={sheetIdx != null && !!sheetItem}
         title={sheetItem ? sheetItem.content : ""}
-        subtitle={sheetItem?.requirement}
-        contentLabel="图纸技术要求"
-        emphasizeReq
         statusLabel="完成"
         stickyDone
         itemIndex={sheetIdx ?? undefined}
@@ -234,56 +231,58 @@ export function MobileMachDoc() {
         }}
       >
         {sheetItem && sheetIdx != null ? (
-          <div className="stack form-stack qc-compact">
-            <div className="self-ref">
-              <div className="self-ref-summary">
-                <span className="self-ref-text">
-                  {colorJudgmentText(
-                    [
-                      `加工实测 ${sheetItem.actualReadings[0]?.trim() || "--"}`,
-                      readingOutOfSpec(sheetItem.requirement, sheetItem.actualReadings[0] || "")
-                        ? "超差"
-                        : sheetItem.actualReadings[0]?.trim()
-                          ? "正常"
-                          : "",
-                    ]
-                      .filter(Boolean)
-                      .join(" · "),
-                  )}
-                </span>
+          <div className="sheet-groups">
+            <section className="sheet-group">
+              <div className="sheet-group-title">图纸技术要求</div>
+              <div className="sheet-group-body is-process">{sheetItem.requirement || "—"}</div>
+            </section>
+            <section className="sheet-group sheet-group-line">
+              <div className="sheet-group-title">加工实测</div>
+              <div className="sheet-group-body">
+                {colorJudgmentText(
+                  [
+                    sheetItem.actualReadings.map((v) => v.trim()).filter(Boolean).join(" / ") || "—",
+                    sheetItem.actualReadings.some((v) => readingOutOfSpec(sheetItem.requirement, v))
+                      ? "超差"
+                      : sheetItem.actualReadings.some((v) => v.trim())
+                        ? "正常"
+                        : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" · "),
+                )}
               </div>
-            </div>
-            <div className="field">
-              <label>
-                复测
-                {readingOutOfSpec(sheetItem.requirement, sheetItem.recheckReadings[0] || "") ? (
-                  <span className="reading-out-tip">超差</span>
-                ) : null}
-              </label>
-              <input
-                value={sheetItem.recheckReadings[0] || ""}
-                placeholder="复测值"
-                inputMode="decimal"
-                onChange={(e) => {
+            </section>
+            <section className="sheet-group">
+              <div className="sheet-group-title">复测</div>
+              <ReadingGrid
+                labelPrefix="复测"
+                readings={sheetItem.recheckReadings}
+                requirement={sheetItem.requirement}
+                onChange={(idx, value) => {
                   const items = [...doc.items];
-                  items[sheetIdx] = { ...items[sheetIdx], recheckReadings: [e.target.value] };
+                  const recheckReadings = [...items[sheetIdx].recheckReadings];
+                  recheckReadings[idx] = value;
+                  items[sheetIdx] = { ...items[sheetIdx], recheckReadings };
                   setDoc({ ...doc, items });
                 }}
               />
-            </div>
-            <div className="field">
-              <label>粗糙度 Ra</label>
-              <input
-                value={sheetItem.roughness}
-                placeholder="如 6.3"
-                inputMode="decimal"
-                onChange={(e) => {
-                  const items = [...doc.items];
-                  items[sheetIdx] = { ...items[sheetIdx], roughness: e.target.value };
-                  setDoc({ ...doc, items });
-                }}
-              />
-            </div>
+            </section>
+            <section className="sheet-group">
+              <div className="sheet-group-title">粗糙度</div>
+              <div className="field">
+                <input
+                  value={sheetItem.roughness}
+                  placeholder="如 6.3"
+                  inputMode="decimal"
+                  onChange={(e) => {
+                    const items = [...doc.items];
+                    items[sheetIdx] = { ...items[sheetIdx], roughness: e.target.value };
+                    setDoc({ ...doc, items });
+                  }}
+                />
+              </div>
+            </section>
           </div>
         ) : null}
       </ItemSheet>

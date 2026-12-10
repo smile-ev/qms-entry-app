@@ -28,8 +28,11 @@ export function InspectItemCard({
   title,
   requirement,
   reqLabel = "填报要求",
+  /** dense 模式下要求前的前缀，如「标准」 */
+  reqPrefix = "标准",
   lead,
   summary,
+  summaryLines,
   markLabel,
   markValue,
   status,
@@ -45,11 +48,14 @@ export function InspectItemCard({
   index?: number;
   title: string;
   requirement: string;
-  /** 列表中要求区的标题，突出优先级（dense 模式不展示） */
+  /** 列表中要求区的标题，突出优先级（dense 模式用 reqPrefix） */
   reqLabel?: string;
+  reqPrefix?: string;
   /** 第二行主信息，如问题简要描述 */
   lead?: string;
   summary?: string;
+  /** 多行摘要（如加工实测 / 复测分行） */
+  summaryLines?: string[];
   /** 单独标出的结论标签，如「复检结论」；有值时不再显示右侧状态标签 */
   markLabel?: string;
   markValue?: string;
@@ -89,6 +95,9 @@ export function InspectItemCard({
         ? "is-ok"
         : "is-pending";
   const markTone = status === "out" ? "is-out" : status === "ok" ? "is-ok" : "is-pending";
+  const lines =
+    summaryLines?.filter((s) => s.trim()) ??
+    (summary?.trim() ? [summary] : []);
 
   return (
     <div
@@ -131,20 +140,33 @@ export function InspectItemCard({
             ) : null}
           </span>
         </div>
-        {!dense && requirement ? (
-          <div className="inspect-card-req-block">
-            <div className="inspect-card-req-label">{reqLabel}</div>
-            <div className="inspect-card-req" title={requirement}>
-              {requirement}
+        {requirement ? (
+          dense ? (
+            <div className="inspect-card-req-dense" title={requirement}>
+              {reqPrefix ? (
+                <span className="inspect-card-req-prefix">{reqPrefix}</span>
+              ) : null}
+              <span className="inspect-card-req-text">{requirement}</span>
             </div>
-          </div>
+          ) : (
+            <div className="inspect-card-req-block">
+              <div className="inspect-card-req-label">{reqLabel}</div>
+              <div className="inspect-card-req" title={requirement}>
+                {requirement}
+              </div>
+            </div>
+          )
         ) : null}
         {lead ? (
           <div className="inspect-card-lead">{plain ? lead : colorJudgmentText(lead)}</div>
         ) : null}
-        {summary ? (
+        {lines.length ? (
           <div className="inspect-card-vals">
-            {plain ? summary : colorJudgmentText(summary)}
+            {lines.map((line, i) => (
+              <div key={`${i}-${line.slice(0, 12)}`} className="inspect-card-val-line">
+                {plain ? line : colorJudgmentText(line)}
+              </div>
+            ))}
           </div>
         ) : null}
         {hasMark ? (

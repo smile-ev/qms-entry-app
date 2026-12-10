@@ -2,7 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { BaseInfoCard } from "../../components/BaseInfoCard";
+import { CollapseBlock } from "../../components/CollapseBlock";
 import { DateField } from "../../components/DateField";
+import { DetailFormShell } from "../../components/DetailFormShell";
+import { InspectGroupList } from "../../components/InspectGroupList";
 import { InspectItemCard, colorJudgmentText } from "../../components/InspectItemCard";
 import { ItemSheet } from "../../components/ItemSheet";
 import { JudgmentChips } from "../../components/JudgmentChips";
@@ -130,6 +133,7 @@ export function MobileFlowDoc() {
   const [problemIdx, setProblemIdx] = useState<number | null>(null);
   const [baseEdit, setBaseEdit] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
+  const [problemsOpen, setProblemsOpen] = useState(false);
 
   useEffect(() => {
     if (src) setDoc(applyFlowHeaderDefaults(structuredClone(src)));
@@ -143,10 +147,6 @@ export function MobileFlowDoc() {
     sheetStepProblemIdx >= 0 ? doc?.header.problemNotes[sheetStepProblemIdx] : undefined;
   const filledCount = useMemo(
     () => doc?.steps.filter(flowStepFilled).length ?? 0,
-    [doc],
-  );
-  const outCount = useMemo(
-    () => doc?.steps.filter((s) => stepStatus(s) === "out").length ?? 0,
     [doc],
   );
   const problemCount = useMemo(
@@ -277,54 +277,51 @@ export function MobileFlowDoc() {
   return (
     <>
       <header className="mobile-top doc-mini">
-        <div className="row between">
+        <div className="doc-mini-bar">
           <Link to="/m" className="btn ghost sm">
             ← 返回
           </Link>
-          <span className={`badge progress-badge ${outCount ? "danger" : ""}`}>
-            {outCount ? `不合格 ${outCount}` : `工序 ${filledCount}/${doc.steps.length}`}
-          </span>
+          <div className="doc-mini-title">{h.partName}</div>
         </div>
       </header>
 
-      <main className="mobile-body tight-body form-page">
-        <BaseInfoCard
-          title={h.partName}
-          subtitle={`${h.partNo} · ${doc.formNo}`}
-          facts={baseFacts}
-          onEdit={() => setBaseEdit(true)}
-        />
-
-        <section className="form-block">
-          <div className="section-head row between">
-            <span>工序检验</span>
-            <span className="section-head-meta">
-              {filledCount}/{doc.steps.length}
-            </span>
-          </div>
-          <div className="inspect-list inspect-list-dense">
-            {doc.steps.map((s, i) => (
+      <DetailFormShell
+        sectionTitle="工序检验"
+        sectionMeta={`${filledCount}/${doc.steps.length}`}
+        baseInfo={(compact) => (
+          <BaseInfoCard
+            title={h.partName}
+            subtitle={`${h.partNo} · ${doc.formNo}`}
+            facts={baseFacts}
+            compact={compact}
+            onEdit={() => setBaseEdit(true)}
+          />
+        )}
+        list={
+          <InspectGroupList
+            items={doc.steps}
+            getKey={(s, i) => `${s.no}-${i}`}
+            isDone={(s) => flowStepFilled(s)}
+            renderItem={(s, i) => (
               <InspectItemCard
-                key={`${s.no}-${i}`}
                 dense
-                title={`${s.no} ${s.name} · ${s.unit}`}
+                title={`${String(s.no).padStart(2, "0")} ${s.name} · ${s.unit}`}
                 requirement={s.content}
                 summary={stepSummary(s)}
                 status={stepStatus(s)}
                 labels={{ ok: "合格", out: "不合格", pending: "待完成" }}
                 onFill={() => setSheetIdx(i)}
               />
-            ))}
-          </div>
-        </section>
-
-        <section className="form-block">
-          <div className="section-head row between">
-            <span>具体问题记录</span>
-            <span className="section-head-meta">
-              {problemCount ? `${problemCount} 条` : "暂无"}
-            </span>
-          </div>
+            )}
+          />
+        }
+      >
+        <CollapseBlock
+          title="具体问题记录"
+          summary={problemCount ? `${problemCount} 条` : "暂无"}
+          open={problemsOpen}
+          onToggle={() => setProblemsOpen((v) => !v)}
+        >
           <div className="inspect-list inspect-list-dense">
             {h.problemNotes.length === 0 ? (
               <div className="empty-block">暂无问题记录</div>
@@ -337,8 +334,8 @@ export function MobileFlowDoc() {
                     dense
                     index={i + 1}
                     title={p.stepName || "未关联工序"}
-                    requirement={p.note || "点击填写问题内容"}
-                    lead={brief || "暂无描述"}
+                    requirement=""
+                    lead={brief || "点击填写问题内容"}
                     summary={`发现人 ${p.recorder || "--"}　发现时间 ${p.foundTime || "--"}`}
                     markLabel="复检结论"
                     markValue={p.recheck || "--"}
@@ -356,7 +353,7 @@ export function MobileFlowDoc() {
               })
             )}
           </div>
-        </section>
+        </CollapseBlock>
 
         <section className="form-block">
           <div className="section-head">完工判定</div>
@@ -365,13 +362,13 @@ export function MobileFlowDoc() {
             onChange={(completion) => setDoc({ ...doc, header: { ...h, completion } })}
           />
         </section>
-      </main>
+      </DetailFormShell>
 
       <SaveBar
         onSave={save}
         label="保存流程卡"
         disabled={!allDone}
-        hint={allDone ? undefined : `请完成全部工序（${filledCount}/${doc.steps.length}）后再保存`}
+        progress={`${filledCount}/${doc.steps.length}`}
       />
 
       <ItemSheet
@@ -549,7 +546,7 @@ export function MobileFlowDoc() {
                 value={sheetStep.qcConclusion}
                 onChange={(qcConclusion) => {
                   setStepQcConclusion(sheetIdx, qcConclusion);
-                  setNoteOpen(qcConclusion === "不合格");
+                  if (qcConclusion !== "不合格") setNoteOpen(false);
                 }}
                 optionLabels={{ ok: "专检合格", out: "专检不合格" }}
               />

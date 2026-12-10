@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { BaseInfoCard } from "../../components/BaseInfoCard";
 import { DateField } from "../../components/DateField";
+import { DetailFormShell } from "../../components/DetailFormShell";
+import { InspectGroupList } from "../../components/InspectGroupList";
 import { InspectItemCard } from "../../components/InspectItemCard";
 import { ItemSheet } from "../../components/ItemSheet";
 import { JudgmentChips } from "../../components/JudgmentChips";
@@ -33,12 +35,6 @@ export function MobileStructDoc() {
   }, [src?.id, src?.updatedAt]);
 
   const sheetItem = sheetIdx != null ? doc?.items[sheetIdx] : undefined;
-  const outCount = useMemo(
-    () =>
-      doc?.items.filter((it) => readingsSpecStatus(it.requirement, it.readings) === "out").length ??
-      0,
-    [doc],
-  );
   const filledCount = useMemo(
     () => doc?.items.filter(structItemFilled).length ?? 0,
     [doc],
@@ -84,39 +80,37 @@ export function MobileStructDoc() {
   return (
     <>
       <header className="mobile-top doc-mini">
-        <div className="row between">
+        <div className="doc-mini-bar">
           <Link to="/m" className="btn ghost sm">
             ← 返回
           </Link>
-          <span className={`badge progress-badge ${outCount ? "danger" : ""}`}>
-            {outCount ? `超差 ${outCount}` : `已填 ${filledCount}/${doc.items.length}`}
-          </span>
+          <div className="doc-mini-title">{h.partName}</div>
         </div>
       </header>
 
-      <main className="mobile-body tight-body form-page">
-        <BaseInfoCard
-          title={h.partName}
-          subtitle={`${h.partNo} · ${doc.formNo}`}
-          facts={baseFacts}
-          onEdit={() => setBaseEdit(true)}
-        />
-
-        <section className="form-block">
-          <div className="section-head row between">
-            <span>检测项目</span>
-            <span className="section-head-meta">
-              {filledCount}/{doc.items.length}
-            </span>
-          </div>
-          <div className="inspect-list inspect-list-dense">
-            {doc.items.map((it, i) => {
+      <DetailFormShell
+        sectionTitle="检测项目"
+        sectionMeta={`${filledCount}/${doc.items.length}`}
+        baseInfo={(compact) => (
+          <BaseInfoCard
+            title={h.partName}
+            subtitle={`${h.partNo} · ${doc.formNo}`}
+            facts={baseFacts}
+            compact={compact}
+            onEdit={() => setBaseEdit(true)}
+          />
+        )}
+        list={
+          <InspectGroupList
+            items={doc.items}
+            getKey={(it) => it.seq}
+            isDone={(it) => structItemFilled(it)}
+            renderItem={(it, i) => {
               const status = itemStatus(it.requirement, it.readings);
               return (
                 <InspectItemCard
-                  key={it.seq}
                   dense
-                  title={`${it.seq} ${it.project}`}
+                  title={`${String(it.seq).padStart(2, "0")} ${it.project}`}
                   requirement={it.requirement}
                   summary={
                     formatReadingSummary(it.readings) ||
@@ -127,10 +121,10 @@ export function MobileStructDoc() {
                   onFill={() => setSheetIdx(i)}
                 />
               );
-            })}
-          </div>
-        </section>
-
+            }}
+          />
+        }
+      >
         <section className="form-block">
           <div className="section-head">完工判定</div>
           <JudgmentChips
@@ -139,13 +133,13 @@ export function MobileStructDoc() {
             optionLabels={{ ok: "检验合格", out: "检验不合格" }}
           />
         </section>
-      </main>
+      </DetailFormShell>
 
       <SaveBar
         onSave={save}
         label="保存结构检验"
         disabled={!allDone}
-        hint={allDone ? undefined : `请完成全部检测项（${filledCount}/${doc.items.length}）后再保存`}
+        progress={`${filledCount}/${doc.items.length}`}
       />
 
       <ItemSheet
@@ -253,9 +247,6 @@ export function MobileStructDoc() {
       <ItemSheet
         open={sheetIdx != null && !!sheetItem}
         title={sheetItem ? sheetItem.project : ""}
-        subtitle={sheetItem?.requirement}
-        contentLabel="技术要求"
-        emphasizeReq
         statusLabel="完成"
         stickyDone
         itemIndex={sheetIdx ?? undefined}
@@ -267,19 +258,26 @@ export function MobileStructDoc() {
         }}
       >
         {sheetItem && sheetIdx != null ? (
-          <div className="stack form-stack qc-compact">
-            <ReadingGrid
-              labelPrefix="实测"
-              readings={sheetItem.readings}
-              requirement={sheetItem.requirement}
-              onChange={(idx, value) => {
-                const items = [...doc.items];
-                const readings = [...items[sheetIdx].readings];
-                readings[idx] = value;
-                items[sheetIdx] = { ...items[sheetIdx], readings };
-                setDoc({ ...doc, items });
-              }}
-            />
+          <div className="sheet-groups">
+            <section className="sheet-group">
+              <div className="sheet-group-title">技术要求</div>
+              <div className="sheet-group-body is-process">{sheetItem.requirement || "—"}</div>
+            </section>
+            <section className="sheet-group">
+              <div className="sheet-group-title">实测</div>
+              <ReadingGrid
+                labelPrefix="实测"
+                readings={sheetItem.readings}
+                requirement={sheetItem.requirement}
+                onChange={(idx, value) => {
+                  const items = [...doc.items];
+                  const readings = [...items[sheetIdx].readings];
+                  readings[idx] = value;
+                  items[sheetIdx] = { ...items[sheetIdx], readings };
+                  setDoc({ ...doc, items });
+                }}
+              />
+            </section>
           </div>
         ) : null}
       </ItemSheet>

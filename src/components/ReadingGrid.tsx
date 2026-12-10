@@ -1,4 +1,4 @@
-import { readingOutOfSpec } from "../utils/spec";
+import { circledIndex, readingOutOfSpec } from "../utils/spec";
 
 export function ReadingGrid({
   labelPrefix,
@@ -19,7 +19,7 @@ export function ReadingGrid({
           <div key={i} className={`reading-slot compact ${out ? "is-out" : ""}`}>
             <div className="reading-label">
               {labelPrefix}
-              {readings.length > 1 ? ` ${i + 1}` : ""}
+              {readings.length > 1 ? circledIndex(i) : ""}
               {out ? <span className="reading-out-tip">超差</span> : null}
             </div>
             <input
